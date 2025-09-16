@@ -1,10 +1,17 @@
-import { cn, titleFont } from '@/lib';
+import { AnimatedLoadingFallback, CardWrapper } from '@/ui';
+import React from 'react';
 
 const HomePage = () => {
   return (
     <div>
-      <p className={cn('')}>Prueba de Inter</p>
-      <p className={cn('', titleFont.className)}>Prueba de Relaway</p>
+      <CardWrapper
+        mainWrapper
+        title='SEO GMB Tool'
+        description='By Tamer Digital LLC'
+        className='min-h-[90dvh]'
+      >
+        <AnimatedLoadingFallback label='Home Page' />
+      </CardWrapper>
     </div>
   );
 };

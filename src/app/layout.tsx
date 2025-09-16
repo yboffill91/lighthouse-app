@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { bodyFont, cn } from '@/lib';
+import { ThemeProvider } from '@/providers';
+import DashboardLayout from '@/modules/dashboard/layouts/Dashboard.Layout';
 
 export const metadata: Metadata = {
   title: 'Tamer Digital SEO GMB Tools',
@@ -14,7 +16,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en'>
-      <body className={cn('antialiased', bodyFont.className)}>{children}</body>
+      <body className={cn('antialiased', bodyFont.className)}>
+        <ThemeProvider
+          attribute='class'
+          defaultTheme='system'
+          enableSystem
+          disableTransitionOnChange={false}
+        >
+          <DashboardLayout>{children}</DashboardLayout>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

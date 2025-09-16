@@ -162,11 +162,30 @@
   --shadow-2xl: var(--shadow-2xl);
 }
 
+@theme inline {
+  --color-warning: #f59e0b;
+  --color-warning-foreground: #051f1c;
+  --color-success: #22c55e;
+  --color-success-foreground: #051f1c;
+}
+
+body {
+  letter-spacing: var(--tracking-normal);
+}
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  h1 {
+    @apply text-[clamp(2rem,5vw,3rem)] font-semibold tracking-tighter leading-tight;
+  }
+  .heading-gradient {
+    @apply bg-gradient-to-r from-secondary via-primary to-secondary bg-clip-text text-transparent;
+  }
+  .flex-center {
+    @apply flex items-center justify-center;
   }
 }

@@ -1,5 +1,8 @@
 //  ---> Athoms UI Components
-export * from './athoms/button';
+export * from './athoms';
 
 // ---> Molecules UI Components
-export * from './molecules/ThemeToggle';
+export * from './molecules';
+
+// ---> Organisms UI Components
+export * from './organisms';
