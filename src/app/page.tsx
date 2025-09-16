@@ -1,19 +1,8 @@
-import { AnimatedLoadingFallback, CardWrapper } from '@/ui';
+import { HomePage } from '@/modules/home/HomePage';
 import React from 'react';
 
-const HomePage = () => {
-  return (
-    <div>
-      <CardWrapper
-        mainWrapper
-        title='SEO GMB Tool'
-        description='By Tamer Digital LLC'
-        className='min-h-[90dvh]'
-      >
-        <AnimatedLoadingFallback label='Home Page' />
-      </CardWrapper>
-    </div>
-  );
+const MainPage = () => {
+  return <HomePage />;
 };
 
-export default HomePage;
+export default MainPage;
