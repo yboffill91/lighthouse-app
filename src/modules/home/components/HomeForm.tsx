@@ -6,8 +6,9 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useRouter } from 'next/navigation';
 
-export const urlSchema = z.object({
+const urlSchema = z.object({
   url: z
     .string()
     .regex(
@@ -18,7 +19,8 @@ export const urlSchema = z.object({
     .max(2048, 'URL is too long'),
 });
 
-export type URL = z.infer<typeof urlSchema>;
+type URL = z.infer<typeof urlSchema>;
+
 export const HomeForm = () => {
   const {
     register,
@@ -28,8 +30,9 @@ export const HomeForm = () => {
     resolver: zodResolver(urlSchema),
   });
 
+  const router = useRouter();
   const onSubmit = (data: URL) => {
-    console.log(data);
+    router.push(`/pagespeed?url=${data.url}`);
   };
 
   return (
