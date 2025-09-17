@@ -1,5 +1,4 @@
-import { pagespeedProbe } from '@/lib/google/pageSpeedClient';
-import { PageSpeedReport } from '@/modules/dashboard/pagespeed-insights/Tabs';
+import { FetchTriguer } from '@/modules/dashboard/pagespeed-insights/FetchTriguer';
 import { CardWrapper } from '@/modules/ui';
 
 interface Props {
@@ -12,11 +11,6 @@ const PageSpeedInsightsPage = async ({ searchParams }: Props) => {
     throw Error('No url recived');
   }
 
-  const [mobileInsight, desktopInsight] = await Promise.all([
-    pagespeedProbe({ url, strategy: 'mobile' }),
-    pagespeedProbe({ url, strategy: 'desktop' }),
-  ]);
-
   return (
     <CardWrapper
       mainWrapper
@@ -24,10 +18,7 @@ const PageSpeedInsightsPage = async ({ searchParams }: Props) => {
       title='PageSpeed Insight Report'
       description={`Analized: ${url}`}
     >
-      <PageSpeedReport
-        desktopData={desktopInsight}
-        mobileData={mobileInsight}
-      />
+      <FetchTriguer url={url} />
     </CardWrapper>
   );
 };
