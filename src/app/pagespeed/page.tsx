@@ -1,5 +1,5 @@
-import { FetchTriguer } from '@/modules/dashboard/pagespeed-insights/FetchTriguer';
-import { CardWrapper } from '@/modules/ui';
+import { FetchTriguer } from '@/modules/pagespeed-insights/FetchTriguer';
+import { CardWrapper } from '@/ui';
 
 interface Props {
   searchParams: Promise<{ url: string }>;
