@@ -17,13 +17,13 @@ export const PageSpeedReport = () => {
         </TabsTrigger>
       </TabsList>
       <Separator />
-      <div className='p-4'>
-        <TabsContent value='mobile'>
+      <div className='p-4 container mx-auto'>
+        <TabsContent value='mobile' className='w-full'>
           <ReportPage dataOrigin='mobile' />
 
           <div className='border rounded-lg p-2  max-w-full'></div>
         </TabsContent>
-        <TabsContent value='desktop'>
+        <TabsContent value='desktop' className='min-w-[70vw]'>
           <ReportPage dataOrigin='desktop' />
           <div className='border rounded-lg p-2  max-w-full'></div>
         </TabsContent>
