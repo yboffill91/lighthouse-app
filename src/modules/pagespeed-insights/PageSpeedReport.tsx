@@ -1,17 +1,11 @@
 'use client';
-import { PageSpeedResponse } from '@/lib/google/pageSpeedClient';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/ui';
+import { Tabs, TabsList, TabsTrigger, TabsContent, Separator } from '@/ui';
 import { Monitor, Smartphone } from 'lucide-react';
-import { Suspense } from 'react';
+import { ReportPage } from './ReportComponents';
 
-interface Props {
-  mobileData: PageSpeedResponse;
-  desktopData: PageSpeedResponse;
-}
-
-export const PageSpeedReport = ({ mobileData, desktopData }: Props) => {
+export const PageSpeedReport = () => {
   return (
-    <Tabs defaultValue='mobile' className='w-full flex-center flex-col '>
+    <Tabs defaultValue='mobile' className='w-full flex-center flex-col p-6 '>
       <TabsList className='w-full flex-center max-w-sm'>
         <TabsTrigger value='mobile'>
           <Smartphone />
@@ -22,25 +16,18 @@ export const PageSpeedReport = ({ mobileData, desktopData }: Props) => {
           Desktop
         </TabsTrigger>
       </TabsList>
-      <TabsContent value='mobile'>
-        {/* <ReportPage dataOrigin='mobile' /> */}
+      <Separator />
+      <div className='p-4'>
+        <TabsContent value='mobile'>
+          <ReportPage dataOrigin='mobile' />
 
-        <div className='border rounded-lg p-2 bg-black max-w-[90dvw]'>
-          <h1>Mobile Data</h1>
-          <Suspense fallback={<p>Loading Mobile Data</p>}>
-            <div>{JSON.stringify(mobileData)}</div>
-          </Suspense>
-        </div>
-      </TabsContent>
-      <TabsContent value='desktop'>
-        {/* <ReportPage dataOrigin='desktop' /> */}
-        <div className='border rounded-lg p-2 bg-black max-w-[90dvw]'>
-          <h1>Desktop Data</h1>
-          <Suspense fallback={<p>Loading Mobile Data</p>}>
-            <div>{JSON.stringify(desktopData)}</div>
-          </Suspense>
-        </div>
-      </TabsContent>
+          <div className='border rounded-lg p-2  max-w-full'></div>
+        </TabsContent>
+        <TabsContent value='desktop'>
+          <ReportPage dataOrigin='desktop' />
+          <div className='border rounded-lg p-2  max-w-full'></div>
+        </TabsContent>
+      </div>
     </Tabs>
   );
 };
