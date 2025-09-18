@@ -31,11 +31,11 @@ export const ReportHeader = ({
         <ResultCard value={accessibilityScore} label='Accessibility' />
       </div>
 
-      <div className='flex lg:flex-row flex-col items-center justify-evenly gap-6 bg-accent w-full rounded-lg my-4 p-4'>
+      <div className='flex lg:flex-row flex-col items-center justify-evenly gap-6 bg-gradient-to-b from-transparent to-muted w-full rounded-lg my-4 p-4'>
         <div className='flex-center flex-col  gap-2  lg:border-r border-b lg:border-b-0 w-full '>
           <CardWrapper
             title={
-              <div className='flex items-center gap-1 bg-accent w-full rounded-lg'>
+              <div className='flex items-center gap-1 bg-muted w-full rounded-lg'>
                 <Zap className='bg-primary rounded-lg p-1 text-primary-foreground' />{' '}
                 <h3 className='text-accent-foreground'>Total Score:</h3>
               </div>

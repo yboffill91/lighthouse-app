@@ -65,21 +65,21 @@ export const ReportPage = ({ dataOrigin }: Props) => {
 
   const warnings = returnedData.response?.lighthouseResult?.runWarnings ?? [];
   return (
-    <div className='flex-center flex-col gap-8 '>
+    <div className='flex-center flex-col gap-8 relative '>
       <div
         // title='Speed Insight Report'
-        className={cn('w-full relative  !lg:p-4 !p-1 z-40')}
+        className={cn('w-full !lg:p-4 !p-1 z-40')}
       >
         <span
           className={cn(
-            'absolute top-0 -z-0 inset-0 left-0 w-full h-96 bg-gradient-to-b rounded-t-lg',
+            'absolute top-0 -z-10 left-0 w-full h-[40rem] bg-gradient-to-b rounded-t-lg',
             avgScore <= 0.49
               ? 'from-destructive/20 via-transparent to-transparent '
               : avgScore > 0.49 && avgScore <= 0.89
               ? 'from-warning/20 via-transparent to-transparent '
               : 'from-success/20 via-transparent to-transparent '
           )}
-        />
+        ></span>
 
         <ReportHeader
           avgScore={avgScore}

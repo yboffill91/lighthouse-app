@@ -13,7 +13,7 @@ const PageSpeedInsightsPage = async ({ searchParams }: Props) => {
   }
 
   return (
-    <div className='lg:p-6 p-1 bg-card rounded-lg border'>
+    <div className='lg:p-6 p-1 bg-card rounded-lg border relative'>
       <div className='mt-2 mb-6 bg-accent rounded-lg p-2'>
         <div className='flex items-center gap-2'>
           <BookOpenText />

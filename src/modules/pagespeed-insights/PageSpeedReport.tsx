@@ -7,7 +7,7 @@ export const PageSpeedReport = () => {
   return (
     <Tabs
       defaultValue='mobile'
-      className='w-full flex-center flex-col lg:p-6 p-1 '
+      className='w-full flex-center flex-col !z-40 lg:p-6 p-1 '
     >
       <TabsList className='w-full flex-center max-w-sm'>
         <TabsTrigger value='mobile'>
