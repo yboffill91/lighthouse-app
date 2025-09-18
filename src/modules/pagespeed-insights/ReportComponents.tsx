@@ -80,9 +80,7 @@ export const ReportPage = ({ dataOrigin }: Props) => {
               : 'from-success/20 via-transparent to-transparent '
           )}
         />
-        <h3 className=' px-4 py-1 rounded-lg  mb-12 text-xl text-center'>
-          Page Speed Insight&apos;s Report
-        </h3>
+
         <ReportHeader
           avgScore={avgScore}
           performanceScore={performanceScore}
