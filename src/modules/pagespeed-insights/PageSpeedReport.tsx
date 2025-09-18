@@ -5,7 +5,10 @@ import { ReportPage } from './ReportComponents';
 
 export const PageSpeedReport = () => {
   return (
-    <Tabs defaultValue='mobile' className='w-full flex-center flex-col p-6 '>
+    <Tabs
+      defaultValue='mobile'
+      className='w-full flex-center flex-col lg:p-6 p-1 '
+    >
       <TabsList className='w-full flex-center max-w-sm'>
         <TabsTrigger value='mobile'>
           <Smartphone />
@@ -17,7 +20,7 @@ export const PageSpeedReport = () => {
         </TabsTrigger>
       </TabsList>
       <Separator />
-      <div className='p-4 container mx-auto'>
+      <div className='bg lg:container w-full mx-auto'>
         <TabsContent value='mobile' className='w-full'>
           <ReportPage dataOrigin='mobile' />
 

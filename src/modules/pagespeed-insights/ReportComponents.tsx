@@ -66,10 +66,13 @@ export const ReportPage = ({ dataOrigin }: Props) => {
   const warnings = returnedData.response?.lighthouseResult?.runWarnings ?? [];
   return (
     <div className='flex-center flex-col gap-8 '>
-      <CardWrapper title='Speed Insight' className={cn('w-full relative')}>
+      <div
+        // title='Speed Insight Report'
+        className={cn('w-full relative  !lg:p-4 !p-1 z-40')}
+      >
         <span
           className={cn(
-            'absolute top-0 inset-0 left-0 w-full h-96 bg-gradient-to-b rounded-t-lg',
+            'absolute top-0 -z-0 inset-0 left-0 w-full h-96 bg-gradient-to-b rounded-t-lg',
             avgScore <= 0.49
               ? 'from-destructive/20 via-transparent to-transparent '
               : avgScore > 0.49 && avgScore <= 0.89
@@ -77,6 +80,9 @@ export const ReportPage = ({ dataOrigin }: Props) => {
               : 'from-success/20 via-transparent to-transparent '
           )}
         />
+        <h3 className=' px-4 py-1 rounded-lg  mb-12 text-xl text-center'>
+          Page Speed Insight&apos;s Report
+        </h3>
         <ReportHeader
           avgScore={avgScore}
           performanceScore={performanceScore}
@@ -164,7 +170,7 @@ export const ReportPage = ({ dataOrigin }: Props) => {
             </div> */}
           </CardWrapper>
         </CardWrapper>
-      </CardWrapper>
+      </div>
     </div>
   );
 };
