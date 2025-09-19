@@ -48,9 +48,9 @@ export const ReportPage = ({ dataOrigin }: Props) => {
   //     returnedData.categories.accessibility
   //   );
 
-  const screenShoots =
-    returnedData.response?.lighthouseResult?.audits!['screenshot-thumbnails']
-      ?.details?.items;
+  const screenShots =
+    returnedData?.response?.lighthouseResult?.audits?.['screenshot-thumbnails']
+      ?.details?.items ?? [];
 
   const auditTimeStamp = new Date(
     returnedData.response?.analysisUTCTimestamp ?? new Date()
@@ -117,27 +117,30 @@ export const ReportPage = ({ dataOrigin }: Props) => {
           title={'Metrics'}
         >
           <CardWrapper title='Core Web Vitals' className='my-4'>
-            <div className='w-full h-64 rounded-lg grid grid-cols-8 overflow-auto'>
-              {screenShoots.map((screen: { data: string }, index: number) => (
-                <div className='relative ' key={index}>
-                  <Image
-                    src={screen.data}
-                    alt='Screenshot'
-                    width={100}
-                    height={100}
-                    className={cn(
-                      'h-64 w-full object-cover object-center shadow-lg',
-                      index === 0 && 'rounded-s-lg',
-                      index === screenShoots.length - 1 && 'rounded-e-lg'
-                    )}
-                    unoptimized
-                  />
-                  <span className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-lg text-primary-foreground rounded-full size-6 flex-center'>
-                    {index + 1}
-                  </span>
-                  <span className='absolute top-0 left-0 w-full h-full  bg-gradient-to-b from-card  to-card/5 '></span>
-                </div>
-              ))}
+            <div className='w-full h-40 rounded-lg grid grid-cols-8 gap-1 overflow-auto'>
+              {Array.isArray(screenShots) && screenShots.length > 0 ? (
+                screenShots.map((screen: { data: string }, index: number) => (
+                  <div className='relative ' key={index}>
+                    <Image
+                      src={screen.data}
+                      alt='Screenshot'
+                      width={1024}
+                      height={1024}
+                      className={cn(
+                        'h-40 w-auto object-center  shadow-lg',
+                        index === 0 && 'rounded-s-lg',
+                        index === screenShots.length - 1 && 'rounded-e-lg'
+                      )}
+                      unoptimized
+                    />
+                    <span className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-lg text-primary-foreground rounded-full size-6 flex-center'>
+                      {index + 1}
+                    </span>
+                  </div>
+                ))
+              ) : (
+                <p>No screenshots available</p>
+              )}
             </div>
 
             {/* <div className='w-full grid lg:grid-cols-2 gap-4 mt-4'>

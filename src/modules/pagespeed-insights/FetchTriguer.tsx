@@ -12,6 +12,7 @@ interface PROPS {
 export const FetchTriguer = ({ url }: PROPS) => {
   const isLoading = usePageSpeedStore((state) => state.loading);
   const getInsights = usePageSpeedStore((state) => state.fetchPageSpeedAll);
+  const data = usePageSpeedStore((state) => state.data);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -24,7 +25,7 @@ export const FetchTriguer = ({ url }: PROPS) => {
 
   return (
     <>
-      {isLoading ? (
+      {isLoading || !data ? (
         <AnimatedLoadingFallback label={`Insight Report for ${url}`} />
       ) : (
         <PageSpeedReport />
