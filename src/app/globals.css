@@ -3,6 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Theme Neutro */
 :root {
   --background: #f0f0f0;
   --foreground: #333333;
@@ -56,7 +57,7 @@
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 }
-/* Theme Neitro */
+
 .dark {
   --background: #1a1a1a;
   --foreground: #d9d9d9;
@@ -162,6 +163,7 @@
   --shadow-2xl: var(--shadow-2xl);
 }
 
+/* Theme Colorfull */
 /* :root {
   --background: #f0f8ff;
   --foreground: #374151;

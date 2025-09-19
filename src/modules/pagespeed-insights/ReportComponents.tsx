@@ -44,17 +44,6 @@ export const ReportPage = ({ dataOrigin }: Props) => {
     returnedData?.response?.lighthouseResult
   );
 
-  console.log(auditsByCategories);
-
-  //   const performanceMetrics = Object.values(returnedData.categories.performance);
-  //   const bestPracticesMetrics = Object.values(
-  //     returnedData.categories.bestPractices
-  //   );
-  //   const seoMetrics = Object.values(returnedData.categories.seo);
-  //   const accessibilityMetrics = Object.values(
-  //     returnedData.categories.accessibility
-  //   );
-
   const screenShots =
     returnedData?.response?.lighthouseResult?.audits?.['screenshot-thumbnails']
       ?.details?.items ?? [];
@@ -150,28 +139,28 @@ export const ReportPage = ({ dataOrigin }: Props) => {
               )}
             </div>
 
-            <div className='w-full grid lg:grid-cols-3 sm:grid-cols-3 gap-4 mt-4'>
+            <div className='w-full grid 2xl:grid-cols-3 md:grid-cols-2 gap-1 mt-4'>
               {auditsByCategories.performance.map((audit) => {
                 return <AuditsList audit={audit} key={audit.id} />;
               })}
             </div>
           </CardWrapper>
           <CardWrapper title='Best Practices' className='my-4'>
-            <div className='w-full grid lg:grid-cols-3 sm:grid-cols-3 gap-4'>
+            <div className='w-full grid 2xl:grid-cols-3 md:grid-cols-2 gap-1'>
               {auditsByCategories['best-practices'].map((audit) => {
                 return <AuditsList audit={audit} key={audit.id} />;
               })}
             </div>
           </CardWrapper>
           <CardWrapper title='SEO' className='my-4'>
-            <div className='w-full grid lg:grid-cols-3 sm:grid-cols-3  gap-4'>
+            <div className='w-full grid xl:grid-cols-4 lg:grid-cols-2  gap-4'>
               {auditsByCategories.seo.map((audit) => {
                 return <AuditsList audit={audit} key={audit.id} />;
               })}
             </div>
           </CardWrapper>
           <CardWrapper title='Accessibility' className='my-4'>
-            <div className='w-full grid lg:grid-cols-3 sm:grid-cols-3 gap-4'>
+            <div className='w-full grid 2xl:grid-cols-3 md:grid-cols-2 gap-1'>
               {auditsByCategories.accessibility.map((audit) => {
                 return <AuditsList audit={audit} key={audit.id} />;
               })}

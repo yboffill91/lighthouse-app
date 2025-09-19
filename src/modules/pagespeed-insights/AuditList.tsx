@@ -24,7 +24,7 @@ export const AuditsList = ({ audit }: Props) => {
   return (
     <div
       className={cn(
-        'px-1 h-28 py-4 relative border transition-all duration-300 ease-in-out p-4 shadow rounded-lg',
+        'px-1 min-h-28 py-4 relative border transition-all duration-300 ease-in-out p-4 shadow rounded-lg',
         audit.scoreDisplayMode === 'notApplicable' && '!text-foreground/30',
         showAll && 'h-full'
       )}
@@ -32,7 +32,7 @@ export const AuditsList = ({ audit }: Props) => {
       <div className='flex items-center justify-between'>
         <div className='flex items-center justify-start gap-2 px-2'>
           <IconScore score={audit.score} />
-          <h4 className='text-lg font-semibold'>{audit.title}</h4>
+          <h4 className='text-lg font-semibold '>{audit.title}</h4>
         </div>
         <Tooltip>
           <TooltipTrigger>
@@ -40,7 +40,6 @@ export const AuditsList = ({ audit }: Props) => {
               onClick={() => setShowAll(!showAll)}
               size={'icon'}
               variant={'ghost'}
-              asChild
             >
               <ChevronDown
                 className={cn(
