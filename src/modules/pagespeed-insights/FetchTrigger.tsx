@@ -9,7 +9,7 @@ interface PROPS {
   url: string;
 }
 
-export const FetchTriguer = ({ url }: PROPS) => {
+export const FetchTrigger = ({ url }: PROPS) => {
   const isLoading = usePageSpeedStore((state) => state.loading);
   const getInsights = usePageSpeedStore((state) => state.fetchPageSpeedAll);
   const data = usePageSpeedStore((state) => state.data);

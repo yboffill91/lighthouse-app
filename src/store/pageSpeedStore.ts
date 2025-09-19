@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { PageSpeedResponse } from '@/lib/google/pageSpeedClient';
-import { fetcher } from '@/lib/fetcher';
+import { PageSpeedResponse } from '@/lib/helpers/google/pageSpeedClient';
+import { fetcher } from '@/lib/helpers/fetcher';
 
 interface StrategyData {
   response: PageSpeedResponse | null;

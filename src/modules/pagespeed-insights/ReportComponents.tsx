@@ -11,7 +11,8 @@ import {
 import Image from 'next/image';
 import { AlertCircle, Calendar, Clock, Link } from 'lucide-react';
 import { InfoPanel } from './InfoPanel';
-
+import { extractAudits } from '@/lib/helpers/filterAuditPerCatefory';
+import { AuditsList } from './AuditList';
 interface Props {
   dataOrigin: 'mobile' | 'desktop';
 }
@@ -38,6 +39,12 @@ export const ReportPage = ({ dataOrigin }: Props) => {
   const screenShoot =
     returnedData.response?.lighthouseResult?.audits!['final-screenshot']
       ?.details?.data;
+
+  const auditsByCategories = extractAudits(
+    returnedData?.response?.lighthouseResult
+  );
+
+  console.log(auditsByCategories);
 
   //   const performanceMetrics = Object.values(returnedData.categories.performance);
   //   const bestPracticesMetrics = Object.values(
@@ -143,32 +150,32 @@ export const ReportPage = ({ dataOrigin }: Props) => {
               )}
             </div>
 
-            {/* <div className='w-full grid lg:grid-cols-2 gap-4 mt-4'>
-              {performanceMetrics.map((audit) => {
+            <div className='w-full grid lg:grid-cols-3 sm:grid-cols-3 gap-4 mt-4'>
+              {auditsByCategories.performance.map((audit) => {
                 return <AuditsList audit={audit} key={audit.id} />;
               })}
             </div>
           </CardWrapper>
           <CardWrapper title='Best Practices' className='my-4'>
-            <div className='w-full grid lg:grid-cols-2 gap-4'>
-              {bestPracticesMetrics.map((audit) => {
+            <div className='w-full grid lg:grid-cols-3 sm:grid-cols-3 gap-4'>
+              {auditsByCategories['best-practices'].map((audit) => {
                 return <AuditsList audit={audit} key={audit.id} />;
               })}
             </div>
           </CardWrapper>
           <CardWrapper title='SEO' className='my-4'>
-            <div className='w-full grid lg:grid-cols-2 gap-4'>
-              {seoMetrics.map((audit) => {
+            <div className='w-full grid lg:grid-cols-3 sm:grid-cols-3  gap-4'>
+              {auditsByCategories.seo.map((audit) => {
                 return <AuditsList audit={audit} key={audit.id} />;
               })}
             </div>
           </CardWrapper>
           <CardWrapper title='Accessibility' className='my-4'>
-            <div className='w-full grid lg:grid-cols-2 gap-4'>
-              {accessibilityMetrics.map((audit) => {
+            <div className='w-full grid lg:grid-cols-3 sm:grid-cols-3 gap-4'>
+              {auditsByCategories.accessibility.map((audit) => {
                 return <AuditsList audit={audit} key={audit.id} />;
               })}
-            </div> */}
+            </div>
           </CardWrapper>
         </CardWrapper>
       </div>

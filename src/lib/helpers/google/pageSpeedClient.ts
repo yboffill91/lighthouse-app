@@ -19,13 +19,11 @@ export async function pagespeedProbe({
   const hintUrl = `${pageSpeedUrl}?url=https://${url}&key=${pageSpeedKey}&category=performance&category=best-practices&category=seo&category=accessibility&strategy=${strategy}`;
 
   if (!pageSpeedKey || !pageSpeedUrl) {
-    throw Error(
-      'We missed up with enviroments variables, please contact support'
-    );
+    throw Error('We missed up with env variables, please contact support');
   }
 
   const response = await fetch(hintUrl, { signal });
   if (!response.ok)
     throw Error(`We gat a problem trying to get ${url}. Try again`);
-  return await (response.json() as PageSpeedResponse);
+  return response.json() as PageSpeedResponse;
 }

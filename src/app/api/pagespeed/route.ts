@@ -1,5 +1,5 @@
 // app/api/pagespeed/route.ts
-import { pagespeedProbe } from '@/lib/google/pageSpeedClient';
+import { pagespeedProbe } from '@/lib/helpers/google/pageSpeedClient';
 import { NextResponse } from 'next/server';
 
 export async function GET(req: Request) {

@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { CircularProgress } from '@/modules/ui/athoms';
+import { CircularProgress, Separator } from '@/modules/ui/athoms';
 import { Triangle, Square, Circle, Zap } from 'lucide-react';
 import Image from 'next/image';
 import React from 'react';
@@ -23,19 +23,20 @@ export const ReportHeader = ({
   screenShoot,
 }: Props) => {
   return (
-    <header className={cn('flex-center flex-col  rounded-lg p-4')}>
+    <header className={cn('flex-center flex-col   rounded-lg ')}>
       <div className=' w-full container mx-auto max-w-3xl  text-center gap-2 grid md:grid-cols-4 grid-cols-2'>
         <ResultCard value={performanceScore} label='Performance' />
         <ResultCard value={bestPracticesScore} label='Best Practices' />
         <ResultCard value={seoScore} label='SEO' />
         <ResultCard value={accessibilityScore} label='Accessibility' />
       </div>
+      <Separator className='mt-4' />
 
       <div className='flex lg:flex-row flex-col items-center justify-evenly gap-6 bg-gradient-to-b from-transparent to-muted w-full rounded-lg my-4 p-4'>
-        <div className='flex-center flex-col  gap-2  lg:border-r border-b lg:border-b-0 w-full '>
+        <div className='flex-center flex-col  gap-2  lg:border-r border-b lg:border-b-0 w-full  '>
           <CardWrapper
             title={
-              <div className='flex items-center gap-1 bg-muted w-full rounded-lg'>
+              <div className='flex items-center gap-1 bg-muted w-full rounded-lg '>
                 <Zap className='bg-primary rounded-lg p-1 text-primary-foreground' />{' '}
                 <h3 className='text-accent-foreground'>Total Score:</h3>
               </div>
@@ -85,18 +86,41 @@ export const ReportHeader = ({
   );
 };
 
-export const ResultCard = ({
-  label,
-  value,
-}: {
+interface ResultCardProps {
   label: string;
   value: number;
-}) => {
+}
+export const ResultCard = ({ label, value }: ResultCardProps) => {
   return (
     <div>
-      <CardWrapper footer={label} className={cn('h-full !p-1 bg-muted')}>
+      <CardWrapper
+        footer={<ResultCardFooter value={value} label={label} />}
+        className={cn(
+          'h-full  border-2',
+          value >= 0.9
+            ? 'border-success '
+            : value >= 0.5 && value < 0.9
+            ? 'border-warning '
+            : 'border-destructive '
+        )}
+      >
         <CircularProgress value={value} size={80} strokeWidth={1} />
       </CardWrapper>
+    </div>
+  );
+};
+
+const ResultCardFooter = ({ label, value }: ResultCardProps) => {
+  return (
+    <div className='flex items-center gap-1 '>
+      {value >= 0.9 ? (
+        <Circle className='text-success size-3 fill-success ' />
+      ) : value >= 0.5 && value < 0.9 ? (
+        <Square className='text-warning size-3 fill-warning' />
+      ) : (
+        <Triangle className='text-destructive size-3 fill-destructive' />
+      )}
+      <p className='text-sm'>{label}</p>
     </div>
   );
 };
