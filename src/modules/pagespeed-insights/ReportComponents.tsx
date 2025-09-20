@@ -39,10 +39,6 @@ export const ReportPage = ({ dataOrigin }: Props) => {
   const avgScore =
     (performanceScore + bestPracticesScore + accessibilityScore + seoScore) / 4;
 
-  const screenShoot =
-    returnedData.response?.lighthouseResult?.audits!['final-screenshot']
-      ?.details?.data;
-
   const auditsByCategories = extractAudits(
     returnedData?.response?.lighthouseResult
   );
