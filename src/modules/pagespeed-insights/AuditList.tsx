@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import { Check, ChevronDown, X } from 'lucide-react';
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@/ui';
+import { ChevronDown, Info } from 'lucide-react';
+import { Badge, Button, Tooltip, TooltipContent, TooltipTrigger } from '@/ui';
 import Markdown from 'react-markdown';
 import AuditDetailsRenderer, { AuditDetails } from './DetailsComponent';
 import { IconScore } from './IconScore';
@@ -13,114 +13,89 @@ interface Props {
 }
 
 export const AuditsList = ({ audit }: Props) => {
-  const [showAll, setShowAll] = useState<boolean>(false);
+  const [showDetails, setShowDetails] = useState<boolean>(false);
 
-  // Guard para details: solo pasamos si es objeto
+  const showDetailsHandler = () => {
+    setShowDetails(!showDetails);
+  };
   const detailsSafe: AuditDetails | undefined =
     audit.details && typeof audit.details === 'object'
       ? (audit.details as AuditDetails)
       : undefined;
-
   return (
-    <div
-      className={cn(
-        'px-1 min-h-28 py-4 relative border transition-all duration-300 ease-in-out p-4 shadow rounded-lg',
-        audit.scoreDisplayMode === 'notApplicable' && '!text-foreground/30',
-        showAll && 'h-full'
-      )}
-    >
-      <div className='flex items-center justify-between'>
-        <div className='flex items-center justify-start gap-2 px-2'>
-          <IconScore score={audit.score} />
-          <h4 className='text-lg font-semibold '>{audit.title}</h4>
-        </div>
-        <Tooltip>
-          <TooltipTrigger>
-            <Button
-              onClick={() => setShowAll(!showAll)}
-              size={'icon'}
-              variant={'ghost'}
-            >
-              <ChevronDown
-                className={cn(
-                  'rotate-0 transition-all duration-700 ease-in-out',
-                  showAll && 'rotate-180'
-                )}
-              />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>
-            {showAll ? 'Hide Details' : 'Show Details'}
-          </TooltipContent>
-        </Tooltip>
-      </div>
-
-      <div className='flex items-center justify-start gap-2 px-2'>
-        <Check
+    <>
+      {audit.scoreDisplayMode !== 'notApplicable' && (
+        <div
           className={cn(
-            'hidden rounded-full bg-success/10 size-4 text-success',
-            audit.scoreDisplayMode !== 'numeric' &&
-              audit.score === 1 &&
-              '!block'
+            ' border-b border-dashed pb-2 transition-all duration-300 ease-initial min-h-12',
+            showDetails && 'h-full'
           )}
-        />
-        <X
-          className={cn(
-            'hidden rounded-full bg-destructive/10 size-4 text-destructive',
-            audit.scoreDisplayMode !== 'numeric' &&
-              audit.scoreDisplayMode !== 'notApplicable' &&
-              audit.score !== 1 &&
-              '!block'
-          )}
-        />
-        <X
-          className={cn(
-            'hidden rounded-full bg-gray-300/10 size-4 text-gray-300',
-            audit.scoreDisplayMode === 'notApplicable' && '!block'
-          )}
-        />
-        <p>
-          {audit.scoreDisplayMode === 'numeric'
-            ? `Score: ${audit.score}`
-            : audit.scoreDisplayMode === 'notApplicable'
-            ? 'Not Applicable'
-            : audit.scoreDisplayMode === 'informative'
-            ? 'Informative'
-            : `Audit: ${audit.score === 1 ? 'Passed' : 'Failed'}`}
-        </p>
-      </div>
-
-      <span
-        className={cn(
-          'px-2 rounded-lg hidden max-w-18',
-          audit.scoreDisplayMode === 'numeric' && 'flex flex-center',
-          audit.score !== null &&
-            audit.score < 0.5 &&
-            'text-destructive bg-destructive/10',
-          audit.score !== null &&
-            audit.score >= 0.5 &&
-            'text-warning bg-warning/10',
-          audit.score !== null &&
-            audit.score >= 0.9 &&
-            'text-success bg-success/10'
-        )}
-      >
-        {audit.displayValue}
-      </span>
-
-      {showAll && (
-        <motion.div
-          className='border rounded-lg p-4 bg-accent/20 text-accent-foreground flex flex-col gap-4 mt-6'
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, ease: 'easeInOut' }}
         >
-          <div className='font-medium leading-relaxed'>
-            <Markdown>{audit.description ?? ''}</Markdown>
+          <div className='flex items-center justify-between gap-2  px-2  py-1'>
+            <div className='w-full md:flex-row flex-col   relative flex md:items-center gap-1'>
+              <span className='flex items-center gap-2 '>
+                <IconScore score={audit.score} />
+                <h3 className='text-lg'>{audit.title}</h3>
+              </span>
+              {audit.scoreDisplayMode !== 'binary' && audit.displayValue && (
+                <Badge
+                  variant={
+                    audit.score && audit.score < 0.5
+                      ? 'destructive'
+                      : audit.score && audit.score < 0.9
+                      ? 'warning'
+                      : 'success'
+                  }
+                >
+                  {audit.displayValue}
+                </Badge>
+              )}
+              {(audit.scoreDisplayMode === 'binary' ||
+                audit.scoreDisplayMode === 'metricSavings') && (
+                <Badge variant={audit.score === 1 ? 'success' : 'destructive'}>
+                  {audit.score === 1 ? 'Passed' : 'Failed'}
+                </Badge>
+              )}
+            </div>
+            <div className='flex-center'>
+              {detailsSafe && (
+                <Button
+                  variant={'ghost'}
+                  size='sm'
+                  onClick={showDetailsHandler}
+                >
+                  <ChevronDown
+                    className={cn(
+                      'rotate-0 transition-transform duration-300 ease-ini text-primary',
+                      showDetails && 'rotate-180'
+                    )}
+                  />
+                </Button>
+              )}
+              <Button variant={'ghost'} size='sm' asChild>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className='size-4 text-warning' />
+                  </TooltipTrigger>
+                  <TooltipContent className='container max-w-sm'>
+                    <Markdown>{audit.description ?? ''}</Markdown>
+                  </TooltipContent>
+                </Tooltip>
+              </Button>
+            </div>
           </div>
-          {detailsSafe && <AuditDetailsRenderer details={detailsSafe} />}
-        </motion.div>
+          {showDetails && (
+            <motion.div
+              className='my-4'
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3, ease: 'easeInOut' }}
+            >
+              {detailsSafe && <AuditDetailsRenderer details={detailsSafe} />}
+            </motion.div>
+          )}
+        </div>
       )}
-    </div>
+    </>
   );
 };

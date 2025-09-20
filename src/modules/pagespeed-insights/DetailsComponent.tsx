@@ -4,7 +4,6 @@ import {
   AccordionItem,
   AccordionTrigger,
   Badge,
-  Card,
   Table,
   TableBody,
   TableCell,
@@ -49,10 +48,10 @@ export default function AuditDetailsRenderer({
     return null;
 
   return (
-    <Card className='p-4 bg-foreground/5 mx-auto shadow-none overflow-x-auto w-80 sm:w-96 md:w-[32rem] lg:w-full'>
+    <div className='mx-auto shadow-none overflow-x-auto w-80 sm:w-96 md:w-[32rem] lg:w-full'>
       <div className='flex items-center justify-between mb-1'>
         <h3 className='font-semibold'>Audit Details</h3>
-        <Badge variant='outline'>{details.type}</Badge>
+        <Badge variant='warning'>{details.type}</Badge>
       </div>
 
       {(details.type === 'table' || details.type === 'opportunity') && (
@@ -121,7 +120,7 @@ export default function AuditDetailsRenderer({
           Unsupported details type: {details.type}
         </p>
       )}
-    </Card>
+    </div>
   );
 }
 

@@ -28,7 +28,6 @@ export const PageSpeedReport = () => {
         </TabsContent>
         <TabsContent value='desktop' className='min-w-[70vw]'>
           <ReportPage dataOrigin='desktop' />
-          <div className='border rounded-lg p-2  max-w-full'></div>
         </TabsContent>
       </div>
     </Tabs>

@@ -8,16 +8,19 @@ import {
   Separator,
   CardWrapper,
 } from '@/ui';
-import Image from 'next/image';
-import { AlertCircle, Calendar, Clock, Link } from 'lucide-react';
+import { AlertCircle, Calendar, ChevronDown, Clock, Link } from 'lucide-react';
 import { InfoPanel } from './InfoPanel';
 import { extractAudits } from '@/lib/helpers/filterAuditPerCatefory';
 import { AuditsList } from './AuditList';
+import { useState } from 'react';
+import { ScreenshotTimeline } from './ScreenShootsTimeLine';
 interface Props {
   dataOrigin: 'mobile' | 'desktop';
 }
 
 export const ReportPage = ({ dataOrigin }: Props) => {
+  const [showWarning, setShowWarning] = useState(false);
+
   const data = usePageSpeedStore((state) => state.data);
 
   const returnedData = dataOrigin === 'mobile' ? data.mobile : data.desktop;
@@ -44,9 +47,9 @@ export const ReportPage = ({ dataOrigin }: Props) => {
     returnedData?.response?.lighthouseResult
   );
 
-  const screenShots =
-    returnedData?.response?.lighthouseResult?.audits?.['screenshot-thumbnails']
-      ?.details?.items ?? [];
+  const screenShotsData =
+    returnedData?.response?.lighthouseResult?.audits?.['screenshot-thumbnails'];
+  const screenShots = screenShotsData?.details?.items ?? [];
 
   const auditTimeStamp = new Date(
     returnedData.response?.analysisUTCTimestamp ?? new Date()
@@ -60,6 +63,11 @@ export const ReportPage = ({ dataOrigin }: Props) => {
   ).toFixed(2);
 
   const warnings = returnedData.response?.lighthouseResult?.runWarnings ?? [];
+
+  const showWarningHandler = () => {
+    setShowWarning(!showWarning);
+  };
+
   return (
     <div className='flex-center flex-col gap-8 relative '>
       <div
@@ -68,12 +76,12 @@ export const ReportPage = ({ dataOrigin }: Props) => {
       >
         <span
           className={cn(
-            'absolute top-0 -z-10 left-0 w-full h-[40rem] bg-gradient-to-b rounded-t-lg',
+            'absolute top-0 -z-10 left-0 w-full h-72 bg-gradient-to-b rounded-t-lg',
             avgScore <= 0.49
-              ? 'from-destructive/20 via-transparent to-transparent '
+              ? 'from-destructive/10 via-transparent to-transparent '
               : avgScore > 0.49 && avgScore <= 0.89
-              ? 'from-warning/20 via-transparent to-transparent '
-              : 'from-success/20 via-transparent to-transparent '
+              ? 'from-warning/10 via-transparent to-transparent '
+              : 'from-success/10 via-transparent to-transparent '
           )}
         ></span>
 
@@ -83,7 +91,6 @@ export const ReportPage = ({ dataOrigin }: Props) => {
           bestPracticesScore={bestPracticesScore}
           accessibilityScore={accessibilityScore}
           seoScore={seoScore}
-          screenShoot={screenShoot}
         />
         <div className='bg-accent/5 text-accent-foreground w-full p-6 grid lg:grid-cols-3 md:grid-cols-2 gap-4 rounded-t-lg'>
           <InfoPanel
@@ -92,75 +99,93 @@ export const ReportPage = ({ dataOrigin }: Props) => {
             value={auditTimeStamp.toLocaleDateString()}
           />
           <InfoPanel label='Requested URL' icon={Link} value={requestedUrl} />
-          <InfoPanel label='Responsed Timing' icon={Clock} value={timing} />
+          <InfoPanel label='Response Timing' icon={Clock} value={timing} />
         </div>
         <Separator />
         {warnings?.length > 0 && (
-          <Alert className='bg-warning/10 text-warning my-4'>
-            <AlertCircle />
-            <AlertTitle>Warning</AlertTitle>
-            <AlertDescription className='text-warning'>
-              {warnings.map((warning, index) => (
-                <p key={index} className='my-2 tracking-tight leading-tight'>
-                  {warning}
-                </p>
-              ))}
-            </AlertDescription>
-          </Alert>
+          <div className={cn('my-4 p-2 rounded-lg bg-warning/5')}>
+            <div className='w-full flex items-center gap-2 '>
+              <div
+                className='cursor-pointer flex items-center gap-2 justify-between w-full'
+                onClick={showWarningHandler}
+              >
+                <span className='flex items-center gap-2'>
+                  <AlertCircle className='text-warning' />
+                  {warnings.length} Warnings{' '}
+                </span>
+                <ChevronDown
+                  className={cn(
+                    'ml-2 rotate-0 transition-transform duration-300 ease-in',
+                    showWarning && 'rotate-180'
+                  )}
+                />
+              </div>
+            </div>
+            {showWarning && (
+              <Alert className=' my-4 overflow-x-auto'>
+                <AlertCircle />
+                <AlertTitle>Warning</AlertTitle>
+                <AlertDescription>
+                  {warnings.map((warning, index) => (
+                    <p
+                      key={index}
+                      className='my-2 tracking-tight leading-tight'
+                    >
+                      {index + 1} - {warning}
+                    </p>
+                  ))}
+                </AlertDescription>
+              </Alert>
+            )}
+          </div>
         )}
         <CardWrapper
           className='border-0 bg-transparent shadow-none'
           title={'Metrics'}
         >
-          <CardWrapper title='Core Web Vitals' className='my-4'>
-            <div className='w-full h-40 rounded-lg grid grid-cols-8 gap-1 overflow-auto'>
-              {Array.isArray(screenShots) && screenShots.length > 0 ? (
-                screenShots.map((screen: { data: string }, index: number) => (
-                  <div className='relative ' key={index}>
-                    <Image
-                      src={screen.data}
-                      alt='Screenshot'
-                      width={1024}
-                      height={1024}
-                      className={cn(
-                        'h-40 w-auto object-center  shadow-lg',
-                        index === 0 && 'rounded-s-lg',
-                        index === screenShots.length - 1 && 'rounded-e-lg'
-                      )}
-                      unoptimized
-                    />
-                    <span className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-lg text-primary-foreground rounded-full size-6 flex-center'>
-                      {index + 1}
-                    </span>
-                  </div>
-                ))
-              ) : (
-                <p>No screenshots available</p>
-              )}
-            </div>
-
-            <div className='w-full grid 2xl:grid-cols-3 md:grid-cols-2 gap-1 mt-4'>
+          <ScreenshotTimeline
+            screenshots={screenShots}
+            deviceType={dataOrigin}
+          />
+          <CardWrapper
+            markableContent
+            className='my-2 !px-0  !mx-0 border-0'
+            title='Performance'
+          >
+            <div className='w-full '>
               {auditsByCategories.performance.map((audit) => {
                 return <AuditsList audit={audit} key={audit.id} />;
               })}
             </div>
           </CardWrapper>
-          <CardWrapper title='Best Practices' className='my-4'>
-            <div className='w-full grid 2xl:grid-cols-3 md:grid-cols-2 gap-1'>
+          <CardWrapper
+            title='Best Practices'
+            className='my-2 !px-0  !mx-0 border-0'
+            markableContent
+          >
+            <div className='w-full '>
               {auditsByCategories['best-practices'].map((audit) => {
                 return <AuditsList audit={audit} key={audit.id} />;
               })}
             </div>
           </CardWrapper>
-          <CardWrapper title='SEO' className='my-4'>
-            <div className='w-full grid xl:grid-cols-4 lg:grid-cols-2  gap-4'>
+          <CardWrapper
+            title='SEO'
+            className='my-2 !px-0  !mx-0 border-0'
+            markableContent
+          >
+            <div className='w-full '>
               {auditsByCategories.seo.map((audit) => {
                 return <AuditsList audit={audit} key={audit.id} />;
               })}
             </div>
           </CardWrapper>
-          <CardWrapper title='Accessibility' className='my-4'>
-            <div className='w-full grid 2xl:grid-cols-3 md:grid-cols-2 gap-1'>
+          <CardWrapper
+            title='Accessibility'
+            className='my-2 !px-0  !mx-0 border-0'
+            markableContent
+          >
+            <div className='w-full '>
               {auditsByCategories.accessibility.map((audit) => {
                 return <AuditsList audit={audit} key={audit.id} />;
               })}

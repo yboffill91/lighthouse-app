@@ -1,16 +1,19 @@
-import { Triangle, Square, Circle } from "lucide-react";
-import React from "react";
+import { AlertCircle, CheckCircle, MinusCircle, XCircle } from 'lucide-react';
+import { getColor } from './helpers/getColor';
 
 export const IconScore = ({ score }: { score: number | null }) => {
-  if (score !== null && score <= 0.49) {
-    return (
-      <Triangle className="text-destructive fill-destructive size-3 rotate-180" />
-    );
-  } else if (score !== null && score > 0.49 && score <= 0.89) {
-    return <Square className="text-warning fill-warning size-3" />;
-  } else if (score === null) {
-    return <Square className="text-gray-400 fill-gray-400 size-3" />;
-  } else {
-    return <Circle className="text-success fill-success size-3" />;
-  }
+  const color = getColor({ score });
+  return (
+    <div className={`size-4 p-px rounded-full text-${color} r  flex-center`}>
+      {score && score < 0.5 ? (
+        <XCircle />
+      ) : score && score >= 0.5 && score < 0.9 ? (
+        <AlertCircle />
+      ) : score === null ? (
+        <MinusCircle />
+      ) : (
+        <CheckCircle />
+      )}
+    </div>
+  );
 };
