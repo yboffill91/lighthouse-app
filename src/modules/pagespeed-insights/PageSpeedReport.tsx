@@ -23,8 +23,6 @@ export const PageSpeedReport = () => {
       <div className='bg lg:container w-full mx-auto'>
         <TabsContent value='mobile' className='w-full'>
           <ReportPage dataOrigin='mobile' />
-
-          <div className='border rounded-lg p-2  max-w-full'></div>
         </TabsContent>
         <TabsContent value='desktop' className='min-w-[70vw]'>
           <ReportPage dataOrigin='desktop' />

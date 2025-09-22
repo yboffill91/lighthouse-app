@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import { ChevronDown, Info } from 'lucide-react';
+import { ChevronDown, Eye, Info } from 'lucide-react';
 import { Badge, Button, Tooltip, TooltipContent, TooltipTrigger } from '@/ui';
 import Markdown from 'react-markdown';
 import AuditDetailsRenderer, { AuditDetails } from './DetailsComponent';
 import { IconScore } from './IconScore';
 import { motion } from 'framer-motion';
 import { SimplifiedAudit } from '@/lib/helpers/filterAuditPerCatefory';
+import { ValueScale } from './ValueScale';
+import { parseSeconds } from './helpers/parser-seconds';
 
 interface Props {
   audit: SimplifiedAudit;
@@ -28,7 +30,7 @@ export const AuditsList = ({ audit }: Props) => {
       {audit.scoreDisplayMode !== 'notApplicable' && (
         <div
           className={cn(
-            'hover:bg-accent/20 rounded-lg hover:pl-2 transition-all ease-in-out',
+            'hover:bg-accent/20 rounded-lg hover:pl-2 transition-all',
             showDetails && 'h-full'
           )}
         >
@@ -58,7 +60,7 @@ export const AuditsList = ({ audit }: Props) => {
                 </Badge>
               )}
             </div>
-            <div className='flex-center'>
+            <div className='flex-center gap-2'>
               {detailsSafe && (
                 <Button
                   variant={'ghost'}
@@ -71,6 +73,87 @@ export const AuditsList = ({ audit }: Props) => {
                       showDetails && 'rotate-180'
                     )}
                   />
+                </Button>
+              )}
+              {(audit.id === 'first-contentful-paint' ||
+                audit.id === 'total-blocking-time' ||
+                audit.id === 'largest-contentful-paint' ||
+                audit.id === 'cumulative-layout-shift' ||
+                audit.id === 'interactive' ||
+                audit.id === 'server-response-time' ||
+                audit.id === 'speed-index') && (
+                <Button asChild size={'sm'} variant={'secondary'}>
+                  <Tooltip>
+                    <TooltipTrigger className='bg-secondary p-1 rounded-lg'>
+                      <Eye className='size-4 opacity-50 ' />
+                    </TooltipTrigger>
+                    <TooltipContent className='min-w-sm'>
+                      <>
+                        {audit.id === 'total-blocking-time' && (
+                          <ValueScale
+                            success={199}
+                            warning={590}
+                            destructive={600}
+                            value={parseSeconds(audit.displayValue)}
+                          />
+                        )}
+                        {audit.id === 'largest-contentful-paint' && (
+                          <ValueScale
+                            success={2.4}
+                            warning={3.9}
+                            destructive={4}
+                            value={parseSeconds(audit.displayValue)}
+                          />
+                        )}
+                        {audit.id === 'cumulative-layout-shift' && (
+                          <ValueScale
+                            success={0.09}
+                            warning={0.24}
+                            destructive={0.25}
+                            value={parseSeconds(
+                              audit.displayValue ? audit.displayValue : '0.00 s'
+                            )}
+                          />
+                        )}
+                        {audit.id === 'interactive' && (
+                          <ValueScale
+                            success={3.7}
+                            warning={7.2}
+                            destructive={7.3}
+                            value={parseSeconds(audit.displayValue)}
+                          />
+                        )}
+                        {audit.id === 'speed-index' && (
+                          <ValueScale
+                            success={3.3}
+                            warning={5.7}
+                            destructive={5.8}
+                            value={parseSeconds(audit.displayValue)}
+                          />
+                        )}
+                        {audit.id === 'server-response-time' && (
+                          <ValueScale
+                            success={700}
+                            warning={1799}
+                            destructive={1800}
+                            value={parseSeconds(audit.displayValue)}
+                          />
+                        )}
+                        {audit.id === 'first-contentful-paint' && (
+                          <ValueScale
+                            success={1.7}
+                            warning={2.9}
+                            destructive={3}
+                            value={parseSeconds(
+                              audit.displayValue !== null
+                                ? audit.displayValue
+                                : '0.00 s'
+                            )}
+                          />
+                        )}
+                      </>
+                    </TooltipContent>
+                  </Tooltip>
                 </Button>
               )}
               <Button variant={'ghost'} size='sm' asChild>
