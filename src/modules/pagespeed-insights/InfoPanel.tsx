@@ -1,4 +1,5 @@
-import { LucideIcon } from "lucide-react";
+import { LucideIcon } from 'lucide-react';
+import { Tooltip, TooltipTrigger, TooltipContent, Badge } from '@/ui';
 
 interface Props {
   label: string;
@@ -8,11 +9,18 @@ interface Props {
 
 export const InfoPanel = ({ label, icon: Icon, value }: Props) => {
   return (
-    <div className="flex items-center gap-2 px-2  ">
-      <Icon className=" rounded-lg bg-primary/10 text-primary p-1" />{" "}
-      <p>
-        <span className="font-semibold">{label}</span> {value}
-      </p>
-    </div>
+    <Badge className='px-0 py-0 pr-2'>
+      <Tooltip>
+        <div className=''>
+          <TooltipTrigger className='flex items-center gap-2'>
+            <Icon className='bg-primary text-primary-foreground p-1' />
+            <p className='text-sm'>{value}</p>
+          </TooltipTrigger>
+        </div>
+        <TooltipContent>
+          <p>{label}</p>
+        </TooltipContent>
+      </Tooltip>
+    </Badge>
   );
 };

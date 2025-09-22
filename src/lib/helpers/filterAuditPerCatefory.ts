@@ -1,6 +1,6 @@
 import { pagespeedonline_v5 } from 'googleapis';
 
-type LighthouseResult = pagespeedonline_v5.Schema$LighthouseResultV5;
+export type LighthouseResult = pagespeedonline_v5.Schema$LighthouseResultV5;
 
 export type SimplifiedAudit = {
   id: string;
@@ -12,7 +12,11 @@ export type SimplifiedAudit = {
   details?: unknown;
 };
 
-type CategoryKey = 'performance' | 'accessibility' | 'seo' | 'best-practices';
+export type CategoryKey =
+  | 'performance'
+  | 'accessibility'
+  | 'seo'
+  | 'best-practices';
 
 const RELEVANT_AUDITS: Record<CategoryKey, string[]> = {
   performance: [

@@ -27,7 +27,7 @@ export const AuditsList = ({ audit }: Props) => {
       {audit.scoreDisplayMode !== 'notApplicable' && (
         <div
           className={cn(
-            ' border-b border-dashed pb-2 transition-all duration-300 ease-initial min-h-12',
+            'hover:bg-accent/20 rounded-lg hover:pl-2 transition-all ease-in-out',
             showDetails && 'h-full'
           )}
         >
@@ -75,7 +75,7 @@ export const AuditsList = ({ audit }: Props) => {
               <Button variant={'ghost'} size='sm' asChild>
                 <Tooltip>
                   <TooltipTrigger>
-                    <Info className='size-4 text-warning' />
+                    <Info className='size-4 opacity-50' />
                   </TooltipTrigger>
                   <TooltipContent className='container max-w-sm'>
                     <Markdown>{audit.description ?? ''}</Markdown>

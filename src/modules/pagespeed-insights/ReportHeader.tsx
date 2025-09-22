@@ -23,13 +23,13 @@ export const ReportHeader = ({
   const color = getColor({ score: avgScore });
   return (
     <header className={cn('flex-center flex-col   rounded-lg ')}>
-      <div className='flex lg:flex-row flex-col items-center justify-evenly gap-6 bg-gradient-to-b from-transparent to-muted w-full rounded-lg my-4 p-4'>
+      <div className='flex lg:flex-row flex-col items-center justify-evenly gap-6  w-full rounded-lg my-4 p-4'>
         <div className='flex-center flex-col  gap-2  w-full  '>
           <p className={cn('text-7xl', `text-${color}`)}>
             {avgScore.toFixed(2)}
           </p>
           <h3
-            className={`flex-center gap-2 text-xl font-semibold text-${color}`}
+            className={`flex-center gap-2 text-xl font-semibold text-${color} font-bold`}
           >
             <IconScore score={avgScore} />
             Total Score
