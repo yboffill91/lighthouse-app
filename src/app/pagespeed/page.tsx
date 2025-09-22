@@ -1,5 +1,4 @@
 import { FetchTrigger } from '@/modules/pagespeed-insights/FetchTrigger';
-import { Separator } from '@/ui';
 import { BookOpenText } from 'lucide-react';
 
 interface Props {
@@ -24,7 +23,6 @@ const PageSpeedInsightsPage = async ({ searchParams }: Props) => {
 
         <p className='text-xs text-accent-foreground'>Analyzed: {url}</p>
       </div>
-      <Separator className='mb-4' />
       <FetchTrigger url={url} />
     </div>
   );

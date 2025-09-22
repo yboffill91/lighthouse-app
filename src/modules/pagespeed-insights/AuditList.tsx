@@ -22,6 +22,7 @@ export const AuditsList = ({ audit }: Props) => {
     audit.details && typeof audit.details === 'object'
       ? (audit.details as AuditDetails)
       : undefined;
+
   return (
     <>
       {audit.scoreDisplayMode !== 'notApplicable' && (

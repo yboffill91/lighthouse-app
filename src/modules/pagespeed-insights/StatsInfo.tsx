@@ -49,13 +49,13 @@ export const StatsInfo = ({
       />
       <StatsBadge
         icon={MinusCircle}
-        variant='default'
+        variant='outline'
         value={notApplicableAudits}
         content='Not Applicable Audits'
       />
       <StatsBadge
         icon={BookOpenCheck}
-        variant='default'
+        variant='secondary'
         value={totalAudits}
         content='Total Audits'
       />
@@ -65,11 +65,17 @@ export const StatsInfo = ({
 
 interface PropsStatsBadge {
   icon: LucideIcon;
-  variant: 'default' | 'destructive' | 'success' | 'warning';
+  variant:
+    | 'default'
+    | 'destructive'
+    | 'success'
+    | 'warning'
+    | 'secondary'
+    | 'outline';
   value: number;
   content: string;
 }
-const StatsBadge = ({
+export const StatsBadge = ({
   icon: Icon,
   variant,
   value,

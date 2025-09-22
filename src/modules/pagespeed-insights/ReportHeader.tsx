@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { CircularProgress, Separator } from '@/modules/ui/athoms';
+import { CircularProgress } from '@/modules/ui/athoms';
 
 import React from 'react';
 import { IconScore } from './IconScore';
@@ -22,9 +22,9 @@ export const ReportHeader = ({
 }: Props) => {
   const color = getColor({ score: avgScore });
   return (
-    <header className={cn('flex-center flex-col   rounded-lg ')}>
-      <div className='flex lg:flex-row flex-col items-center justify-evenly gap-6  w-full rounded-lg my-4 p-4'>
-        <div className='flex-center flex-col  gap-2  w-full  '>
+    <header className={cn('flex-center flex-col   rounded-lg  ')}>
+      <div className='flex lg:flex-row flex-col items-center justify-evenly gap-6  w-full p-4  container mx-auto max-w-sm'>
+        <div className='flex-center flex-col  gap-2  w-full   '>
           <p className={cn('text-7xl', `text-${color}`)}>
             {avgScore.toFixed(2)}
           </p>
@@ -36,9 +36,7 @@ export const ReportHeader = ({
           </h3>
         </div>
       </div>
-      <Separator className='mt-4' />
-
-      <div className=' w-full container mx-auto max-w-3xl  text-center gap-2 grid md:grid-cols-4 grid-cols-2'>
+      <div className=' w-full container mx-auto max-w-3xl  text-center gap-2 grid sm:grid-cols-4 grid-cols-2'>
         <ResultCard value={performanceScore} label='Performance' />
         <ResultCard value={bestPracticesScore} label='Best Practices' />
         <ResultCard value={seoScore} label='SEO' />

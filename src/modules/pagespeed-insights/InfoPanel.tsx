@@ -13,7 +13,7 @@ export const InfoPanel = ({ label, icon: Icon, value }: Props) => {
       <Tooltip>
         <div className=''>
           <TooltipTrigger className='flex items-center gap-2'>
-            <Icon className='bg-primary text-primary-foreground p-1' />
+            <Icon className='bg-secondary text-secondary-foreground p-1' />
             <p className='text-sm'>{value}</p>
           </TooltipTrigger>
         </div>
