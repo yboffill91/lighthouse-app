@@ -1,3 +1,4 @@
+import { AuditDetails } from '@/modules/pagespeed-insights/DetailsComponent';
 import { pagespeedonline_v5 } from 'googleapis';
 
 export type LighthouseResult = pagespeedonline_v5.Schema$LighthouseResultV5;
@@ -9,7 +10,7 @@ export type SimplifiedAudit = {
   score: number | null;
   displayValue?: string;
   scoreDisplayMode?: string;
-  details?: unknown;
+  details?: AuditDetails;
 };
 
 export type CategoryKey =
@@ -26,7 +27,11 @@ const RELEVANT_AUDITS: Record<CategoryKey, string[]> = {
     'cumulative-layout-shift',
     'speed-index',
     'interactive',
-    'server-response-time',
+    'unused-css-rules',
+    'unminified-css',
+    'unused-javascript',
+    'unminified-javascript',
+    'network-server-latency',
   ],
   'best-practices': [
     'uses-http2',
@@ -91,7 +96,7 @@ export function extractAudits(
         } as SimplifiedAudit;
       })
       .filter((a): a is SimplifiedAudit => a !== undefined)
-      .slice(0, 10);
+      .slice(0, 20);
 
   return {
     performance: mapAudits(RELEVANT_AUDITS.performance),

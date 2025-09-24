@@ -16,7 +16,7 @@ export function AnimatedLoadingFallback({
   return (
     <div
       className={cn(
-        'rounded-lg w-full h-full flex-center p-4 flex-col-reverse relative overflow-hidden bg-muted relative',
+        'rounded-lg w-full h-full flex-center p-4 flex-col-reverse  overflow-hidden bg-muted relative',
         className
       )}
     >

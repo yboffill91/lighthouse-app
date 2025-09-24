@@ -38,6 +38,7 @@ export const usePageSpeedStore = create<PageSpeedStore>()(
               fetcher(`api/pagespeed?url=${url}&strategy=desktop`),
               fetcher(`api/pagespeed?url=${url}&strategy=mobile`),
             ]);
+          
           set({
             data: {
               desktop: {
@@ -52,7 +53,7 @@ export const usePageSpeedStore = create<PageSpeedStore>()(
         } catch (err) {
           if (err instanceof Error) {
             set({ error: err });
-          }
+          } 
         }
       },
     }),

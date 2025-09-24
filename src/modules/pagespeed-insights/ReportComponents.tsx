@@ -13,7 +13,7 @@ import {
   TabsTrigger,
   TabsContent,
 } from '@/ui';
-import { Calendar, Clock, Gauge, Info, Link, Zap } from 'lucide-react';
+import { Calendar, Clock, Gauge, Info, Link } from 'lucide-react';
 import { InfoPanel } from './InfoPanel';
 import { extractAudits } from '@/lib/helpers/filterAuditPerCatefory';
 import { AuditsList } from './AuditList';
@@ -65,10 +65,10 @@ export const ReportPage = ({ dataOrigin }: Props) => {
   const lightHouseVersion =
     returnedData.response?.lighthouseResult?.lighthouseVersion;
 
-  console.log('data -->', returnedData.response?.lighthouseResult?.stackPacks);
+  // console.log('data -->', returnedData.response?.lighthouseResult?.stackPacks);
   const warnings = returnedData.response?.lighthouseResult?.runWarnings ?? [];
 
-  console.log(auditsByCategories);
+  // console.log(auditsByCategories);
 
   return (
     <div className='flex-center flex-col gap-8 relative '>

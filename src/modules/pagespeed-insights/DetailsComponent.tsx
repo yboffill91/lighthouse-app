@@ -48,7 +48,7 @@ export default function AuditDetailsRenderer({
     return null;
 
   return (
-    <div className='mx-auto shadow-none overflow-x-auto w-80 sm:w-96 md:w-[32rem] lg:w-full'>
+    <div className='bg-muted rounded-lg px-2 text-muted-foreground'>
       <div className='flex items-center justify-between mb-1'>
         <h3 className='font-semibold'>Audit Details</h3>
         <Badge variant='warning'>{details.type}</Badge>
@@ -138,7 +138,7 @@ function renderCell(value: unknown, valueType?: string) {
               href={v.url}
               target='_blank'
               rel='noopener noreferrer'
-              className='text-blue-600 underline'
+              className='text-primary underline'
             >
               {v.url}
             </a>
@@ -164,7 +164,7 @@ function renderCell(value: unknown, valueType?: string) {
           href={String(value)}
           target='_blank'
           rel='noopener noreferrer'
-          className='text-blue-600 underline'
+          className='text-primary underline'
         >
           {String(value)}
         </a>
@@ -175,7 +175,7 @@ function renderCell(value: unknown, valueType?: string) {
       return `${value} ms`;
     case 'code':
       return (
-        <code className='text-xs bg-gray-100 px-1 py-0.5 rounded'>
+        <code className='text-xs bg-muted text-muted-foreground px-1 py-0.5 rounded'>
           {String(value)}
         </code>
       );

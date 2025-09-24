@@ -20,7 +20,7 @@ export function ValueScale({
   destructive,
   className,
   showLabels = true,
-  height = 5,
+  height = 2,
 }: ValueScaleProps) {
   const actualValue = value ?? 0;
 
@@ -50,7 +50,7 @@ export function ValueScale({
   return (
     <div
       className={cn(
-        'w-full space-y-2 mt-2 pt-2 container max-w-sm bg-card p-2 rounded-lg',
+        'w-full space-y-2 pt-2 container max-w-sm p-2 mt-6',
         className
       )}
     >
@@ -106,7 +106,7 @@ export function ValueScale({
 
           {/* Valor actual */}
           <div
-            className='absolute -top-8 transform -translate-x-1/2 transition-all duration-300'
+            className='absolute -top-10 transform -translate-x-1/2 transition-all duration-300'
             style={{ left: `${valuePercentage}%` }}
           >
             <div
