@@ -38,7 +38,7 @@ export const HomeForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className='w-full mt-12 bg-primary/5 max-w-xl mx-auto p-4 rounded-lg border flex flex-col gap-2'
+      className='w-full mt-12 bg-accent max-w-xl mx-auto p-4 rounded-lg border flex flex-col gap-2'
     >
       <RootInput
         htmlFor='url'

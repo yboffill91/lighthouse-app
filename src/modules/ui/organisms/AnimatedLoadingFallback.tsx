@@ -1,8 +1,8 @@
 'use client';
 
-import { Loader } from 'lucide-react';
 import { Skeleton } from '@/ui';
 import { cn } from '@/lib';
+import { ThreeDot } from 'react-loading-indicators';
 
 interface AnimatedLoadingFallbackProps {
   label: string;
@@ -16,7 +16,7 @@ export function AnimatedLoadingFallback({
   return (
     <div
       className={cn(
-        'rounded-lg w-full h-full flex-center p-4 flex-col-reverse relative overflow-hidden bg-muted',
+        'rounded-lg w-full h-full flex-center p-4 flex-col-reverse relative overflow-hidden bg-muted relative',
         className
       )}
     >
@@ -65,14 +65,22 @@ export function AnimatedLoadingFallback({
 
       <div
         key='loader'
-        className='w-full h-full flex flex-col items-center justify-center space-y-4'
+        className='w-full h-full flex gap-4 items-center justify-center space-y-4'
       >
-        <div>
-          <Loader className='h-8 w-8 text-primary animate-spin' />
+        <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card rounded-lg p-6 border border-primary '>
+          <ThreeDot
+            variant='brick-stack'
+            color='#32cd32'
+            size='medium'
+            text=''
+            textColor=''
+          />
         </div>
 
-        <div className='text-center'>
-          <p className='text-lg font-medium text-foreground'>Getting {label}</p>
+        <div className='text-center animate-pulse'>
+          <p className='text-lg font-medium text-foreground'>
+            Getting <span className='text-primary'>{label}</span>
+          </p>
           <div className='flex justify-center mt-2'>
             <div className='h-1 bg-primary rounded-full max-w-32' />
           </div>

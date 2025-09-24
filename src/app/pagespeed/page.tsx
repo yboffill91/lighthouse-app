@@ -12,16 +12,18 @@ const PageSpeedInsightsPage = async ({ searchParams }: Props) => {
   }
 
   return (
-    <div className='lg:p-6 p-1 bg-card rounded-lg border relative'>
-      <div className='mt-2 mb-6 bg-accent rounded-lg p-2'>
-        <div className='flex items-center gap-2'>
+    <div className='rounded-lg bg-card'>
+      <div className='mt-2 mx-2 mb-6 bg-primary/10  rounded-lg p-2 flex items-center gap-2'>
+        <div className='flex-center bg-primary text-primary-foreground rounded-lg p-2 '>
           <BookOpenText />
-          <h1 className='text-lg text-accent-foreground'>
+        </div>
+        <div>
+          <h1 className='text-lg text-primary'>
             Page Speed Insight&apos;s Report
           </h1>
-        </div>
 
-        <p className='text-xs text-accent-foreground'>Analyzed: {url}</p>
+          <p className='text-xs text-primary'>Analyzed: {url}</p>
+        </div>
       </div>
       <FetchTrigger url={url} />
     </div>

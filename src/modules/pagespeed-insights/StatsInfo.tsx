@@ -31,31 +31,22 @@ export const StatsInfo = ({
     <div className='flex-center gap-2 my-8 '>
       <StatsBadge
         icon={CheckCircle}
-        variant='success'
         value={passedAudits}
         content='Passed Audits'
       />
       <StatsBadge
         icon={AlertCircle}
-        variant='warning'
         value={warningAudits}
         content='Warning Audits'
       />
-      <StatsBadge
-        icon={XCircle}
-        variant='destructive'
-        value={failedAudits}
-        content='Failed Audits'
-      />
+      <StatsBadge icon={XCircle} value={failedAudits} content='Failed Audits' />
       <StatsBadge
         icon={MinusCircle}
-        variant='outline'
         value={notApplicableAudits}
         content='Not Applicable Audits'
       />
       <StatsBadge
         icon={BookOpenCheck}
-        variant='secondary'
         value={totalAudits}
         content='Total Audits'
       />
@@ -65,19 +56,20 @@ export const StatsInfo = ({
 
 interface PropsStatsBadge {
   icon: LucideIcon;
-  variant:
+  variant?:
     | 'default'
     | 'destructive'
     | 'success'
     | 'warning'
     | 'secondary'
-    | 'outline';
+    | 'outline'
+    | 'muted';
   value: number;
   content: string;
 }
 export const StatsBadge = ({
   icon: Icon,
-  variant,
+  variant = 'default',
   value,
   content,
 }: PropsStatsBadge) => {

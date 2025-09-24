@@ -1,9 +1,8 @@
 import { cn } from '@/lib/utils';
-import { CircularProgress } from '@/modules/ui/athoms';
+import { Badge, CircularProgress } from '@/modules/ui';
 
 import React from 'react';
 import { IconScore } from './IconScore';
-import { getColor } from './helpers/getColor';
 
 interface Props {
   avgScore: number;
@@ -20,23 +19,18 @@ export const ReportHeader = ({
   accessibilityScore,
   seoScore,
 }: Props) => {
-  const color = getColor({ score: avgScore });
   return (
     <header className={cn('flex-center flex-col   rounded-lg  ')}>
       <div className='flex lg:flex-row flex-col items-center justify-evenly gap-6  w-full p-4  container mx-auto max-w-sm'>
         <div className='flex-center flex-col  gap-2  w-full   '>
-          <p className={cn('text-7xl', `text-${color}`)}>
-            {avgScore.toFixed(2)}
-          </p>
-          <h3
-            className={`flex-center gap-2 text-xl font-semibold text-${color} font-bold`}
-          >
+          <CircularProgress value={avgScore} fontSize='xl' />
+          <Badge variant={'outline'}>
             <IconScore score={avgScore} />
             Total Score
-          </h3>
+          </Badge>
         </div>
       </div>
-      <div className=' w-full container mx-auto max-w-3xl  text-center gap-2 grid sm:grid-cols-4 grid-cols-2'>
+      <div className='  container mx-auto w-sm sm:w-lg  text-center gap-2 grid sm:grid-cols-4 grid-cols-2 bg-accent dark:bg-muted p-2 rounded-lg '>
         <ResultCard value={performanceScore} label='Performance' />
         <ResultCard value={bestPracticesScore} label='Best Practices' />
         <ResultCard value={seoScore} label='SEO' />
@@ -52,8 +46,8 @@ interface ResultCardProps {
 }
 export const ResultCard = ({ label, value }: ResultCardProps) => {
   return (
-    <div className={cn('h-full  rounded-lg p-2   flex-center flex-col')}>
-      <CircularProgress value={value} size={50} strokeWidth={1} />
+    <div className={cn('h-full  rounded-lg p-2   flex-center flex-col gap-2 ')}>
+      <CircularProgress value={value} size={60} strokeWidth={5} />
       <ResultCardFooter label={label} value={value} />
     </div>
   );
@@ -61,9 +55,9 @@ export const ResultCard = ({ label, value }: ResultCardProps) => {
 
 const ResultCardFooter = ({ label, value }: ResultCardProps) => {
   return (
-    <div className='flex items-center gap-1 '>
+    <Badge variant={'outline'}>
       <IconScore score={value} />
-      <p className='text-sm'>{label}</p>
-    </div>
+      {label}
+    </Badge>
   );
 };

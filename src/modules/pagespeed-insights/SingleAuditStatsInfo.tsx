@@ -42,7 +42,7 @@ export const SingleStatsInfo = ({ audit }: { audit: SimplifiedAudit[] }) => {
       />
       <StatsBadge
         icon={MinusCircle}
-        variant='outline'
+        variant='muted'
         value={notApplicableAudits}
         content='Not Applicable Audits'
       />
@@ -64,7 +64,8 @@ interface PropsStatsBadge {
     | 'success'
     | 'warning'
     | 'secondary'
-    | 'outline';
+    | 'outline'
+    | 'muted';
   value: number;
   content: string;
 }

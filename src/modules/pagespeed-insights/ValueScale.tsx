@@ -54,12 +54,10 @@ export function ValueScale({
         className
       )}
     >
-      {/* Escala principal */}
       <div
         className='relative w-full bg-destructive rounded-full overflow-hidden'
         style={{ height }}
       >
-        {/* Segmento success (inicial a success) */}
         <div
           className='absolute top-0 left-0 h-full bg-success transition-all duration-300'
           style={{
@@ -67,7 +65,6 @@ export function ValueScale({
           }}
         />
 
-        {/* Segmento warning (success a warning) */}
         <div
           className='absolute top-0 h-full bg-warning transition-all duration-300'
           style={{
@@ -76,7 +73,6 @@ export function ValueScale({
           }}
         />
 
-        {/* Segmento destructive (warning a destructive) */}
         <div
           className='absolute top-0 h-full bg-destructive transition-all duration-300'
           style={{
@@ -85,7 +81,6 @@ export function ValueScale({
           }}
         />
 
-        {/* Indicador del valor actual */}
         <div
           className='absolute top-0 h-full w-1 bg-black shadow-lg transition-all duration-300 z-10'
           style={{
@@ -93,12 +88,10 @@ export function ValueScale({
             transform: 'translateX(-50%)',
           }}
         >
-          {/* Punta del indicador */}
           <div className='absolute -top-1 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-black rotate-45' />
         </div>
       </div>
 
-      {/* Etiquetas de valores */}
       {showLabels && (
         <div className='relative w-full'>
           <div className='flex justify-between text-xs text-gray-600'>

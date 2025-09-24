@@ -13,7 +13,7 @@ import {
   TabsTrigger,
   TabsContent,
 } from '@/ui';
-import { Calendar, Clock, Info, Link } from 'lucide-react';
+import { Calendar, Clock, Gauge, Info, Link, Zap } from 'lucide-react';
 import { InfoPanel } from './InfoPanel';
 import { extractAudits } from '@/lib/helpers/filterAuditPerCatefory';
 import { AuditsList } from './AuditList';
@@ -62,19 +62,25 @@ export const ReportPage = ({ dataOrigin }: Props) => {
     (returnedData.response?.lighthouseResult?.timing?.total ?? 1) / 1000
   ).toFixed(2);
 
+  const lightHouseVersion =
+    returnedData.response?.lighthouseResult?.lighthouseVersion;
+
+  console.log('data -->', returnedData.response?.lighthouseResult?.stackPacks);
   const warnings = returnedData.response?.lighthouseResult?.runWarnings ?? [];
+
+  console.log(auditsByCategories);
 
   return (
     <div className='flex-center flex-col gap-8 relative '>
       <div className={cn('w-full !lg:p-4 !p-1 z-40')}>
         <span
           className={cn(
-            'absolute top-0 -z-10 left-0 w-full h-96 bg-gradient-to-b rounded-t-lg',
+            'absolute top-0 -z-10 left-0 w-full h-96 bg-gradient-to-b rounded-t-lg  ',
             avgScore <= 0.49
-              ? 'from-destructive/10 '
+              ? 'from-destructive/20 '
               : avgScore > 0.49 && avgScore <= 0.89
-              ? 'from-warning/10  '
-              : 'from-success/10  '
+              ? 'from-warning/50 dark:from-warning/20'
+              : 'dark:from-success/20 from-success/50'
           )}
         ></span>
 
@@ -98,6 +104,11 @@ export const ReportPage = ({ dataOrigin }: Props) => {
             label='Response Timing in Seconds'
             icon={Clock}
             value={timing}
+          />
+          <InfoPanel
+            label='Light House Version'
+            icon={Gauge}
+            value={lightHouseVersion ?? 'No Data'}
           />
         </div>
         <Separator />
@@ -136,23 +147,17 @@ export const ReportPage = ({ dataOrigin }: Props) => {
               <TabsTrigger value='accessibility'>Accessibility</TabsTrigger>
             </TabsList>
             <TabsContent value='performance'>
-              <CardWrapper
-                className='my-2 !px-0  !mx-0 border-0 '
-                title='Performance'
-              >
+              <div className='my-2'>
                 <div className='w-full '>
                   <SingleStatsInfo audit={auditsByCategories.performance} />
                   {auditsByCategories.performance.map((audit) => {
                     return <AuditsList audit={audit} key={audit.id} />;
                   })}
                 </div>
-              </CardWrapper>
+              </div>
             </TabsContent>
             <TabsContent value='best-practices'>
-              <CardWrapper
-                title='Best Practices'
-                className='my-2 !px-0  !mx-0 border-0'
-              >
+              <div>
                 <div className='w-full '>
                   <SingleStatsInfo
                     audit={auditsByCategories['best-practices']}
@@ -162,10 +167,10 @@ export const ReportPage = ({ dataOrigin }: Props) => {
                     return <AuditsList audit={audit} key={audit.id} />;
                   })}
                 </div>
-              </CardWrapper>
+              </div>
             </TabsContent>
             <TabsContent value='seo'>
-              <CardWrapper title='SEO' className='my-2 !px-0  !mx-0 border-0'>
+              <div>
                 <div className='w-full '>
                   <SingleStatsInfo audit={auditsByCategories.seo} />
 
@@ -173,14 +178,11 @@ export const ReportPage = ({ dataOrigin }: Props) => {
                     return <AuditsList audit={audit} key={audit.id} />;
                   })}
                 </div>
-              </CardWrapper>
+              </div>
             </TabsContent>
             <TabsContent value='accessibility'>
               {' '}
-              <CardWrapper
-                title='Accessibility'
-                className='my-2 !px-0  !mx-0 border-0'
-              >
+              <div>
                 <div className='w-full  '>
                   <SingleStatsInfo audit={auditsByCategories.accessibility} />
 
@@ -188,7 +190,7 @@ export const ReportPage = ({ dataOrigin }: Props) => {
                     return <AuditsList audit={audit} key={audit.id} />;
                   })}
                 </div>
-              </CardWrapper>
+              </div>
             </TabsContent>
           </Tabs>
         </CardWrapper>

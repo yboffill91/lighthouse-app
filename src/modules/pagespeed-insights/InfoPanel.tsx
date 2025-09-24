@@ -9,12 +9,12 @@ interface Props {
 
 export const InfoPanel = ({ label, icon: Icon, value }: Props) => {
   return (
-    <Badge className='px-0 py-0 pr-2'>
+    <Badge className='border border-primary px-0 py-0 ' variant={'default'}>
       <Tooltip>
         <div className=''>
-          <TooltipTrigger className='flex items-center gap-2'>
-            <Icon className='bg-secondary text-secondary-foreground p-1' />
-            <p className='text-sm'>{value}</p>
+          <TooltipTrigger className=' flex items-center gap-2'>
+            <Icon className='bg-primary text-secondary-foreground p-1 size-6 stroke-2 fill-destructive/20' />
+            <p className='pe-4'>{value}</p>
           </TooltipTrigger>
         </div>
         <TooltipContent>

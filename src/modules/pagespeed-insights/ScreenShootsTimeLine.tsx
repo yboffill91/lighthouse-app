@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Clock, Monitor, Smartphone, ZoomIn, X } from 'lucide-react';
+import { Clock, Monitor, Smartphone, ZoomIn, X, Clock1 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button, Card, CardContent, CardHeader, CardTitle, Badge } from '@/ui';
 
@@ -66,7 +66,7 @@ export function ScreenshotTimeline({
               <Clock className='h-5 w-5' />
               {title}
             </div>
-            <Badge className='flex items-center gap-1'>
+            <Badge className='flex items-center gap-1' variant={'outline'}>
               {deviceType === 'mobile' ? (
                 <Smartphone className='h-3 w-3' />
               ) : (
@@ -115,7 +115,9 @@ export function ScreenshotTimeline({
 
                     {/* Timing badge */}
                     <div className='mt-2 text-center'>
-                      <Badge className='text-xs'>{screenshot.timing}ms</Badge>
+                      <Badge className='text-xs' variant={'outline'}>
+                        <Clock1 /> {screenshot.timing}ms
+                      </Badge>
                     </div>
                   </div>
                 </div>
@@ -158,8 +160,8 @@ export function ScreenshotTimeline({
               unoptimized
             />
             <div className='absolute bottom-4 left-1/2 -translate-x-1/2'>
-              <Badge className='bg-black/50 text-white'>
-                {screenshots[selectedImage].timing}ms
+              <Badge className='bg-black/50 text-white' variant={'outline'}>
+                <Clock /> {screenshots[selectedImage].timing}ms
               </Badge>
             </div>
           </div>
