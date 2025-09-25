@@ -292,7 +292,7 @@ body {
     @apply text-[clamp(2rem,5vw,3rem)] font-semibold tracking-tighter leading-tight;
   }
   .heading-gradient {
-    @apply bg-gradient-to-r from-secondary via-primary to-secondary bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-primary/70 via-primary to-primary/70 bg-clip-text text-transparent;
   }
   .flex-center {
     @apply flex items-center justify-center;

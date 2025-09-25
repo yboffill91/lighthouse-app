@@ -1,5 +1,8 @@
 'use client';
 import { cn } from '@/lib/utils';
+import { Button, Tooltip } from '../ui';
+import { TooltipContent, TooltipTrigger } from '@radix-ui/react-tooltip';
+import { Info } from 'lucide-react';
 
 interface ValueScaleProps {
   value: number | null;
@@ -50,10 +53,33 @@ export function ValueScale({
   return (
     <div
       className={cn(
-        'w-full space-y-2 pt-2 container max-w-sm p-2 mt-6',
+        'w-full space-y-2 pt-2 container max-w-sm  mt-6',
         className
       )}
     >
+      <div className='absolute top-0 left-0'>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button variant={'ghost'} size={'icon'}>
+              <Info className='text-foreground/60' />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            <ul className='text-sm bg-accent rounded-lg p-2'>
+              <li className='text-success'>
+                Good Performance: {'<'} {success}
+              </li>
+              <li className='text-warning'>
+                Struggle Performance: {'>'} {success} {'and <'} {warning}
+              </li>
+              <li className='text-destructive'>
+                Poor Performance {'>'} {destructive}
+              </li>
+              <li>Your Performance it&apos;s {value}</li>
+            </ul>
+          </TooltipContent>
+        </Tooltip>
+      </div>
       <div
         className='relative w-full bg-destructive rounded-full overflow-hidden'
         style={{ height }}
@@ -96,9 +122,9 @@ export function ValueScale({
         <div className='relative w-full'>
           <div className='flex justify-between text-xs text-gray-600'>
             <span>{initial}</span>
-            <span className='text-success'>{success}</span>
-            <span className='text-warning'>{warning}</span>
-            <span className='text-destructive'>{destructive}</span>
+            <span className='text-success'>Under {success}</span>
+            <span className='text-warning'>Under {warning}</span>
+            <span className='text-destructive'>More Than {destructive}</span>
             {final !== destructive && (
               <span className='text-gray-500'>{final.toFixed(1)}</span>
             )}

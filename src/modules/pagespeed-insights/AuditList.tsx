@@ -113,7 +113,7 @@ export const AuditsList = ({ audit }: Props) => {
                     <div className='flex-center min-w-full'>
                       {audit.id === 'total-blocking-time' && (
                         <ValueScale
-                          success={199}
+                          success={200}
                           warning={590}
                           destructive={600}
                           value={parseSeconds(audit.displayValue)}
@@ -121,17 +121,17 @@ export const AuditsList = ({ audit }: Props) => {
                       )}
                       {audit.id === 'largest-contentful-paint' && (
                         <ValueScale
-                          success={2.4}
-                          warning={3.9}
-                          destructive={4}
+                          success={2.5}
+                          warning={4}
+                          destructive={4.1}
                           value={parseSeconds(audit.displayValue)}
                         />
                       )}
                       {audit.id === 'cumulative-layout-shift' && (
                         <ValueScale
-                          success={0.09}
-                          warning={0.24}
-                          destructive={0.25}
+                          success={0.1}
+                          warning={0.25}
+                          destructive={0.26}
                           value={parseSeconds(
                             audit.displayValue ? audit.displayValue : '0.00 s'
                           )}
@@ -139,33 +139,33 @@ export const AuditsList = ({ audit }: Props) => {
                       )}
                       {audit.id === 'interactive' && (
                         <ValueScale
-                          success={3.7}
-                          warning={7.2}
-                          destructive={7.3}
+                          success={3.8}
+                          warning={7.3}
+                          destructive={7.4}
                           value={parseSeconds(audit.displayValue)}
                         />
                       )}
                       {audit.id === 'speed-index' && (
                         <ValueScale
-                          success={3.3}
-                          warning={5.7}
-                          destructive={5.8}
+                          success={3.4}
+                          warning={5.8}
+                          destructive={5.9}
                           value={parseSeconds(audit.displayValue)}
                         />
                       )}
                       {audit.id === 'server-response-time' && (
                         <ValueScale
                           success={700}
-                          warning={1799}
-                          destructive={1800}
+                          warning={1800}
+                          destructive={1801}
                           value={parseSeconds(audit.displayValue)}
                         />
                       )}
                       {audit.id === 'first-contentful-paint' && (
                         <ValueScale
-                          success={1.7}
-                          warning={2.9}
-                          destructive={3}
+                          success={1.8}
+                          warning={3}
+                          destructive={3.1}
                           value={parseSeconds(
                             audit.displayValue !== null
                               ? audit.displayValue
