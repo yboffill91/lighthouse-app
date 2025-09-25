@@ -2,26 +2,25 @@ import { usePageSpeedStore } from '@/store/pageSpeedStore';
 import { cn } from '@/lib/utils';
 import { ReportHeader } from './ReportHeader';
 import {
-  Separator,
   Accordion,
-  AccordionItem,
   AccordionContent,
+  AccordionItem,
   AccordionTrigger,
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
+  Badge,
   Card,
   CardContent,
   Dialog,
+  DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogContent,
   DialogTrigger,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Tooltip,
-  TooltipTrigger,
   TooltipContent,
-  Badge,
+  TooltipTrigger,
 } from '@/ui';
 import {
   AlertTriangle,
@@ -99,7 +98,7 @@ export const ReportPage = ({ dataOrigin }: Props) => {
   // console.log(auditsByCategories);
 
   return (
-    <div className='flex-center flex-col gap-8 relative '>
+    <div className='flex-center flex-col gap-8 relative px-2 '>
       <div className={cn('w-full !lg:p-4 !p-1 z-40')}>
         <span
           className={cn(
@@ -125,7 +124,7 @@ export const ReportPage = ({ dataOrigin }: Props) => {
             <TooltipTrigger>
               <Dialog>
                 <DialogTrigger asChild>
-                  <Badge variant={'secondary'} className='cursor-pointer'>
+                  <Badge variant={'outline'} className='cursor-pointer'>
                     <Info /> View Audit Information
                   </Badge>
                 </DialogTrigger>
@@ -208,7 +207,6 @@ export const ReportPage = ({ dataOrigin }: Props) => {
             <TooltipContent>View Audit Information</TooltipContent>
           </Tooltip>
         </div>
-        <Separator />
 
         <div className='border-0 bg-transparent shadow-none mt-6'>
           <ScreenshotTimeline
