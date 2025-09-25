@@ -49,7 +49,7 @@ export const HomeForm = () => {
         {...register('url')}
         error={errors.url?.message as string}
       />
-      <Button type='submit' size={'lg'}>
+      <Button type='submit' size={'lg'} variant={'secondary'}>
         <Zap />
         Analyze Now
       </Button>

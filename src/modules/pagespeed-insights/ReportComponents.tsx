@@ -13,6 +13,15 @@ import {
   TabsContent,
   Card,
   CardContent,
+  Dialog,
+  Button,
+  DialogHeader,
+  DialogTitle,
+  DialogContent,
+  DialogTrigger,
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
 } from '@/ui';
 import {
   AlertTriangle,
@@ -110,86 +119,112 @@ export const ReportPage = ({ dataOrigin }: Props) => {
           accessibilityScore={accessibilityScore}
           seoScore={seoScore}
         />
-        <Card className='container max-w-4xl mx-auto mb-4 p-0'>
-          <CardContent>
-            <Accordion type='single' collapsible className='w-full my-4'>
-              <AccordionItem value='item-1'>
-                <AccordionTrigger>
-                  <div className='flex items-center gap-2'>
-                    <Info className='size-4' />
-                    Audit Info
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <InfoPanel
-                    label='Audit Date'
-                    icon={Calendar}
-                    value={auditTimeStamp.toLocaleDateString()}
-                  />
 
-                  <InfoPanel
-                    label='Requested URL'
-                    icon={Link}
-                    value={requestedUrl}
-                  />
-                  <InfoPanel
-                    label='Response Timing in Seconds'
-                    icon={Clock}
-                    value={timing}
-                  />
-                  <InfoPanel
-                    label='Light House Version'
-                    icon={Gauge}
-                    value={lightHouseVersion ?? 'No Data'}
-                  />
-                  <InfoPanel
-                    label='Passed Audits'
-                    icon={CheckCircle}
-                    value={passedAudits.toString() ?? 'No Data'}
-                  />
-                  <InfoPanel
-                    label='Warnings'
-                    icon={AlertTriangle}
-                    value={warningAudits.toString() ?? 'No Data'}
-                  />
-                  <InfoPanel
-                    label='Failed Audits'
-                    icon={XCircle}
-                    value={failedAudits.toString() ?? 'No Data'}
-                  />
-                  <InfoPanel
-                    label='Not Applicable'
-                    icon={MinusCircle}
-                    value={notApplicableAudits.toString() ?? 'No Data'}
-                  />
-                  <InfoPanel
-                    label='Total Audits'
-                    icon={BookOpenCheck}
-                    value={totalAudits.toString() ?? 'No Data'}
-                  />
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-            {warnings?.length > 0 && (
-              <Accordion type='single' collapsible className='w-full my-4'>
-                <AccordionItem value='item-1'>
-                  <AccordionTrigger className='text-warning'>
-                    Show {warnings.length} Warnings
-                  </AccordionTrigger>
-                  <AccordionContent className='text-warning'>
-                    <ol>
-                      {warnings.map((warning, idx) => (
-                        <li key={idx} className='my-3'>
-                          {idx + 1} - {warning}
-                        </li>
-                      ))}
-                    </ol>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            )}
-          </CardContent>
-        </Card>
+        <div className='w-full flex-center p-6'>
+          <Tooltip>
+            <TooltipTrigger>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant={'outline'}>
+                    <Info />
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Audit&apos;s Info</DialogTitle>
+                  </DialogHeader>
+                  <Card className='container max-w-4xl mx-auto mb-4 p-0'>
+                    <CardContent>
+                      <Accordion
+                        type='single'
+                        className='w-full my-4'
+                        collapsible
+                      >
+                        <AccordionItem value='item-1'>
+                          <AccordionTrigger>
+                            <div className='flex items-center gap-2'>
+                              <Info className='size-4' />
+                              Audit Info
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <InfoPanel
+                              label='Audit Date'
+                              icon={Calendar}
+                              value={auditTimeStamp.toLocaleDateString()}
+                            />
+
+                            <InfoPanel
+                              label='Requested URL'
+                              icon={Link}
+                              value={requestedUrl}
+                            />
+                            <InfoPanel
+                              label='Response Timing in Seconds'
+                              icon={Clock}
+                              value={timing}
+                            />
+                            <InfoPanel
+                              label='Light House Version'
+                              icon={Gauge}
+                              value={lightHouseVersion ?? 'No Data'}
+                            />
+                            <InfoPanel
+                              label='Passed Audits'
+                              icon={CheckCircle}
+                              value={passedAudits.toString() ?? 'No Data'}
+                            />
+                            <InfoPanel
+                              label='Warnings'
+                              icon={AlertTriangle}
+                              value={warningAudits.toString() ?? 'No Data'}
+                            />
+                            <InfoPanel
+                              label='Failed Audits'
+                              icon={XCircle}
+                              value={failedAudits.toString() ?? 'No Data'}
+                            />
+                            <InfoPanel
+                              label='Not Applicable'
+                              icon={MinusCircle}
+                              value={
+                                notApplicableAudits.toString() ?? 'No Data'
+                              }
+                            />
+                            <InfoPanel
+                              label='Total Audits'
+                              icon={BookOpenCheck}
+                              value={totalAudits.toString() ?? 'No Data'}
+                            />
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                      {warnings?.length > 0 && (
+                        <Accordion type='single' collapsible className=' my-4'>
+                          <AccordionItem value='item-1'>
+                            <AccordionTrigger className='text-warning'>
+                              Show {warnings.length} Warnings
+                            </AccordionTrigger>
+                            <AccordionContent className='text-warning max-w-sm'>
+                              <ol>
+                                {warnings.map((warning, idx) => (
+                                  <li key={idx} className='my-3'>
+                                    {idx + 1} - {warning}
+                                  </li>
+                                ))}
+                              </ol>
+                            </AccordionContent>
+                          </AccordionItem>
+                        </Accordion>
+                      )}
+                    </CardContent>
+                  </Card>
+                </DialogContent>
+              </Dialog>
+            </TooltipTrigger>
+            <TooltipContent>Show Audit&apos;s Info</TooltipContent>
+          </Tooltip>
+        </div>
         <Separator />
 
         <div className='border-0 bg-transparent shadow-none mt-6'>
