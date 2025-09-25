@@ -23,7 +23,7 @@ const RootInput = forwardRef<HTMLInputElement, RootInputProps>(
         </Label>
         <div
           className={cn(
-            'bg-accent rounded-lg border border-primary  w-full focus:ring-1 focus:ring-accent flex items-center justify-start relative ',
+            'bg-input rounded-lg border border-input  w-full focus:ring-1 focus:ring-accent flex items-center justify-start relative ',
             error && 'border-destructive bg-destructive',
             className
           )}
@@ -34,7 +34,7 @@ const RootInput = forwardRef<HTMLInputElement, RootInputProps>(
                 'size-9 rounded-s-lg p-2',
                 error
                   ? 'bg-destructive text-destructive-foreground'
-                  : 'bg-primary text-primary-foreground'
+                  : 'bg-muted text-muted-foreground'
               )}
             />
           )}
@@ -43,12 +43,12 @@ const RootInput = forwardRef<HTMLInputElement, RootInputProps>(
             name={htmlFor}
             ref={ref}
             {...props}
-            className='focus:ring-0 border-0 bg-card focus-visible:ring-0 shadow-none w-full rounded-s-none'
+            className='focus:ring-0 border-0 focus-visible:ring-0 shadow-none w-full rounded-s-none'
           />
         </div>
         {error && (
-          <div className='text-destructive    flex items-start text-left text-xs gap-2 rounded w-full px-2'>
-            <TriangleAlertIcon className=' size-6 p-1 rounded bg-destructive/10 text-destructive' />
+          <div className='text-destructive     flex items-center text-left text-xs gap-2 rounded w-full px-2'>
+            <TriangleAlertIcon className=' size-6 p-1 rounded text-destructive' />
             Error: {error}
           </div>
         )}

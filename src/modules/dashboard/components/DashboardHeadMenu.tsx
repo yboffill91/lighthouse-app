@@ -6,7 +6,6 @@ import { ChevronRight, Settings, SunMoon, User } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
@@ -70,20 +69,20 @@ export function DashboardHeadMenu() {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
 
-            <DropdownMenuItem className='gap-2 p-2'>
-              <DropdownMenu>
-                <Button
-                  onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-                >
-                  <SunMoon /> Change Theme
-                </Button>
-              </DropdownMenu>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Button onClick={() => alert('Change Plan Logics')}>
-                <User /> {fullAccessGranted ? 'Pro User' : 'Get Full Access'}
-              </Button>
-            </DropdownMenuItem>
+            <Button
+              variant={'ghost'}
+              className='w-full justify-start'
+              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+            >
+              <SunMoon /> Change Theme
+            </Button>
+            <Button
+              onClick={() => alert('Change Plan Logics')}
+              variant={'ghost'}
+              className='w-full justify-start'
+            >
+              <User /> {fullAccessGranted ? 'Pro User' : 'Get Full Access'}
+            </Button>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>

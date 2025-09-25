@@ -30,7 +30,7 @@ export const ReportHeader = ({
           </Badge>
         </div>
       </div>
-      <div className='  container mx-auto w-sm sm:w-lg  text-center gap-2 grid sm:grid-cols-4 grid-cols-2 bg-accent dark:bg-muted p-2 rounded-lg '>
+      <div className='  container mx-auto w-sm sm:w-lg  text-center gap-2 grid sm:grid-cols-4 grid-cols-2 p-2 '>
         <ResultCard value={performanceScore} label='Performance' />
         <ResultCard value={bestPracticesScore} label='Best Practices' />
         <ResultCard value={seoScore} label='SEO' />

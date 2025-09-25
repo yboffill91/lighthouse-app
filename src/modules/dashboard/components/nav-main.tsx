@@ -13,6 +13,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/ui';
+import { cn } from '@/lib';
 
 export function NavMain({
   items,
@@ -41,11 +42,18 @@ export function NavMain({
           >
             <SidebarMenuItem>
               {item.items ? (
-                <CollapsibleTrigger asChild>
+                <CollapsibleTrigger
+                  asChild
+                  className={item.isActive ? 'bg-accent' : 'bg-transparent'}
+                >
                   <SidebarMenuButton tooltip={item.title}>
                     {item.icon && <item.icon />}
                     <span>{item.title}</span>
-                    <ChevronRight className='ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90' />
+                    <ChevronRight
+                      className={cn(
+                        'ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90'
+                      )}
+                    />
                   </SidebarMenuButton>
                 </CollapsibleTrigger>
               ) : (

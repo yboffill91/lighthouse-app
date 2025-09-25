@@ -28,7 +28,7 @@ export const StatsInfo = ({
     warningAudits,
   } = AuditStats(auditsByCategories);
   return (
-    <div className='flex-center gap-2 my-8 '>
+    <div className='flex-center gap-2 container mx-auto max-w-[18rem] bg-card/50 rounded-b-lg pb-2 z-50'>
       <StatsBadge
         icon={CheckCircle}
         value={passedAudits}
@@ -69,13 +69,12 @@ interface PropsStatsBadge {
 }
 export const StatsBadge = ({
   icon: Icon,
-  variant = 'default',
+  variant = 'outline',
   value,
   content,
 }: PropsStatsBadge) => {
   return (
     <>
-      {' '}
       {value !== 0 && (
         <Tooltip>
           <TooltipTrigger>

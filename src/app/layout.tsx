@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { bodyFont, cn } from '@/lib';
 import { ThemeProvider } from '@/providers';
-import DashboardLayout from '@/modules/dashboard/layouts/Dashboard.Layout';
 
 export const metadata: Metadata = {
   title: 'Tamer Digital SEO GMB Tools',
@@ -23,7 +22,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange={false}
         >
-          <DashboardLayout>{children}</DashboardLayout>
+          {children}
         </ThemeProvider>
       </body>
     </html>

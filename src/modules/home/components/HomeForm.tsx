@@ -13,7 +13,7 @@ const urlSchema = z.object({
     .string()
     .regex(
       /^([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/,
-      'URL Must be a valid website, ex: www.ejemplo.com'
+      'URL Must be a valid website, ex: www.myweb.com'
     )
     .min(2, 'Please enter a valid URL')
     .max(2048, 'URL is too long'),
@@ -38,7 +38,7 @@ export const HomeForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className='w-full mt-12 bg-accent max-w-xl mx-auto p-4 rounded-lg border flex flex-col gap-2'
+      className='w-full mt-12 bg-card shadow-sm max-w-xl mx-auto p-4 rounded-lg border flex flex-col gap-2'
     >
       <RootInput
         htmlFor='url'

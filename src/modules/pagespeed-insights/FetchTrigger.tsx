@@ -1,9 +1,9 @@
 'use client';
 
-import { AnimatedLoadingFallback } from '@/ui';
 import { PageSpeedReport } from './PageSpeedReport';
 import { usePageSpeedStore } from '@/store/pageSpeedStore';
 import { useEffect } from 'react';
+import Loading from '@/app/loading';
 
 interface PROPS {
   url: string;
@@ -26,7 +26,7 @@ export const FetchTrigger = ({ url }: PROPS) => {
   return (
     <>
       {isLoading || !data ? (
-        <AnimatedLoadingFallback label={`Insight Report for ${url}`} />
+        <Loading fallback={`Loading insight report for ${url}`} />
       ) : (
         <PageSpeedReport />
       )}
