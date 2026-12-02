@@ -1,12 +1,12 @@
 # Lighthouse App — UX Flows & Wireframes
 
-| Campo | Valor |
-|---|---|
-| Estado | Borrador de diseño |
-| Versión | 0.1 |
-| Fecha | 2026-12-02 |
-| Producto | Lighthouse App |
-| Alcance | MVP v1 |
+| Campo       | Valor                                                           |
+| ----------- | --------------------------------------------------------------- |
+| Estado      | Borrador de diseño                                              |
+| Versión     | 0.1                                                             |
+| Fecha       | 2026-12-02                                                      |
+| Producto    | Lighthouse App                                                  |
+| Alcance     | MVP v1                                                          |
 | Relacionado | `docs/product/product-brief.md`, `docs/design/design-system.md` |
 
 ---
@@ -34,11 +34,11 @@ Este documento define la arquitectura de información, los flujos y los wirefram
 
 ## 3. Usuarios y necesidades
 
-| Persona | Necesidad principal | Cómo la atendemos |
-|---|---|---|
-| Dueño de negocio local | Entender por qué su web va lenta o no aparece y qué pedir a su desarrollador | Veredicto claro, prioridades y acciones redactadas sin tecnicismos |
-| Desarrollador / equipo web | Diagnóstico técnico rápido y priorizado | Detalle expandible por hallazgo, métricas y severidad |
-| Marketing in-house | Reportes recurrentes y comparativas para stakeholders | Enlace público, PDF e historial comparativo |
+| Persona                    | Necesidad principal                                                          | Cómo la atendemos                                                  |
+| -------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Dueño de negocio local     | Entender por qué su web va lenta o no aparece y qué pedir a su desarrollador | Veredicto claro, prioridades y acciones redactadas sin tecnicismos |
+| Desarrollador / equipo web | Diagnóstico técnico rápido y priorizado                                      | Detalle expandible por hallazgo, métricas y severidad              |
+| Marketing in-house         | Reportes recurrentes y comparativas para stakeholders                        | Enlace público, PDF e historial comparativo                        |
 
 ---
 
@@ -86,6 +86,7 @@ flowchart TD
 ```
 
 **Reglas**
+
 - La auditoría no se guarda si falla la validación o la API.
 - El enlace público y el PDF solo se generan cuando el reporte está completo.
 - Una sesión anónima puede acumular máximo 3 auditorías por día.
@@ -119,6 +120,7 @@ flowchart TD
 
 - El historial se vincula a la cookie anónima del dispositivo.
 - Sin auditorías, se muestra un estado vacío con CTA.
+- “Borrar historial” pide confirmación, borra reportes y auditorías, e invalida enlaces públicos sin cerrar la sesión.
 
 ### 5.4 Flujo D — Límite diario alcanzado
 
@@ -131,14 +133,14 @@ flowchart TD
 
 ### 5.5 Flujo E — Errores
 
-| Caso | Comportamiento |
-|---|---|
-| URL inválida | Error inline, sin request |
-| Dominio inaccesible | Error con reintento, no se guarda |
-| Timeout > 60 s | Mensaje y reintento |
-| API caída | Estado de servicio, no consume cuota |
-| Link público expirado | Página de reporte caducado + CTA |
-| PDF fallando | Toast y enlace alternativo al reporte |
+| Caso                  | Comportamiento                        |
+| --------------------- | ------------------------------------- |
+| URL inválida          | Error inline, sin request             |
+| Dominio inaccesible   | Error con reintento, no se guarda     |
+| Timeout > 60 s        | Mensaje y reintento                   |
+| API caída             | Estado de servicio, no consume cuota  |
+| Link público expirado | Página de reporte caducado + CTA      |
+| PDF fallando          | Toast y enlace alternativo al reporte |
 
 ---
 
@@ -308,66 +310,66 @@ Footer: “Generado por Lighthouse App · fecha · enlace público”
 
 ## 7. Inventario de componentes
 
-| Componente | Uso |
-|---|---|
-| `SiteHeader` | Logo, idioma, historial |
-| `LanguageSwitcher` | Cambio es/en |
-| `UrlAuditForm` | Input + validación + CTA |
-| `AuditProgress` | Estado y pasos de la auditoría |
-| `StepList` | Pasos con estados pendiente/activo/completado |
-| `ScoreGauge` | Score global y por categoría |
-| `CategoryCard` | Score + veredicto por categoría |
-| `VerdictBanner` | Frase resumen del reporte |
-| `VitalBar` | Core Web Vitals con umbrales |
-| `PriorityCard` | Recomendación priorizada |
-| `RecommendationDetail` | Detalle expandible |
-| `FindingsTabs` | Hallazgos por categoría |
-| `FindingRow` | Fila de hallazgo técnica |
-| `DeviceToggle` | Móvil / escritorio |
-| `ShareDialog` | Copiar enlace / email |
-| `PdfButton` | Descarga de PDF |
-| `HistoryList` / `HistoryItem` | Historial |
-| `CompareTable` | Comparación |
-| `EmptyState` | Estados vacíos |
-| `LimitNotice` | Límite diario |
-| `ErrorState` | Errores con reintento |
-| `Toast` | Feedback efímero |
-| `PdfDocument` | Plantilla del PDF |
+| Componente                    | Uso                                           |
+| ----------------------------- | --------------------------------------------- |
+| `SiteHeader`                  | Logo, idioma, historial                       |
+| `LanguageSwitcher`            | Cambio es/en                                  |
+| `UrlAuditForm`                | Input + validación + CTA                      |
+| `AuditProgress`               | Estado y pasos de la auditoría                |
+| `StepList`                    | Pasos con estados pendiente/activo/completado |
+| `ScoreGauge`                  | Score global y por categoría                  |
+| `CategoryCard`                | Score + veredicto por categoría               |
+| `VerdictBanner`               | Frase resumen del reporte                     |
+| `VitalBar`                    | Core Web Vitals con umbrales                  |
+| `PriorityCard`                | Recomendación priorizada                      |
+| `RecommendationDetail`        | Detalle expandible                            |
+| `FindingsTabs`                | Hallazgos por categoría                       |
+| `FindingRow`                  | Fila de hallazgo técnica                      |
+| `DeviceToggle`                | Móvil / escritorio                            |
+| `ShareDialog`                 | Copiar enlace / email                         |
+| `PdfButton`                   | Descarga de PDF                               |
+| `HistoryList` / `HistoryItem` | Historial                                     |
+| `CompareTable`                | Comparación                                   |
+| `EmptyState`                  | Estados vacíos                                |
+| `LimitNotice`                 | Límite diario                                 |
+| `ErrorState`                  | Errores con reintento                         |
+| `Toast`                       | Feedback efímero                              |
+| `PdfDocument`                 | Plantilla del PDF                             |
 
 ---
 
 ## 8. Estados y casos borde
 
-| Caso | Comportamiento |
-|---|---|
-| URL inválida | Error inline, sin request |
-| Dominio inaccesible | Error con reintento, no se guarda |
-| Timeout > 60 s | Mensaje y reintento |
-| API caída | Estado de servicio, no consume cuota |
-| Sin historial | Empty state con CTA |
-| Link público expirado | Página de reporte caducado + CTA |
-| Límite diario | `/limit` con hora de reinicio |
-| PDF fallando | Toast y enlace alternativo al reporte |
-| Auditoría parcial | Mostrar lo disponible y marcar categorías no evaluadas |
+| Caso                  | Comportamiento                                         |
+| --------------------- | ------------------------------------------------------ |
+| URL inválida          | Error inline, sin request                              |
+| Dominio inaccesible   | Error con reintento, no se guarda                      |
+| Timeout > 60 s        | Mensaje y reintento                                    |
+| API caída             | Estado de servicio, no consume cuota                   |
+| Sin historial         | Empty state con CTA                                    |
+| Link público expirado | Página de reporte caducado + CTA                       |
+| Límite diario         | `/limit` con hora de reinicio                          |
+| PDF fallando          | Toast y enlace alternativo al reporte                  |
+| Auditoría parcial     | Mostrar lo disponible y marcar categorías no evaluadas |
 
 ---
 
 ## 9. Copy base (es/en)
 
-| Clave | Español | English |
-|---|---|---|
-| CTA principal | Auditar mi web | Audit my site |
-| Placeholder URL | miweb.com | mywebsite.com |
-| Veredicto bueno | Buena base, con mejoras clave | Solid foundation, with key improvements |
+| Clave           | Español                                      | English                                  |
+| --------------- | -------------------------------------------- | ---------------------------------------- |
+| CTA principal   | Auditar mi web                               | Audit my site                            |
+| Placeholder URL | miweb.com                                    | mywebsite.com                            |
+| Veredicto bueno | Buena base, con mejoras clave                | Solid foundation, with key improvements  |
 | Veredicto medio | Funciona, pero pierde usuarios por velocidad | It works, but speed is costing you users |
-| Veredicto bajo | Necesita mejoras urgentes | Needs urgent improvements |
-| Severidad alta | Urgente | Critical |
-| Severidad media | Recomendado | Recommended |
-| Severidad baja | Opcional | Optional |
-| Estado vacío | Aún no hay auditorías | No audits yet |
-| Límite | Has usado tus 3 auditorías de hoy | You've used your 3 audits for today |
-| Compartir | Compartir | Share |
-| Descargar | Descargar PDF | Download PDF |
+| Veredicto bajo  | Necesita mejoras urgentes                    | Needs urgent improvements                |
+| Severidad alta  | Urgente                                      | Critical                                 |
+| Severidad media | Recomendado                                  | Recommended                              |
+| Severidad baja  | Opcional                                     | Optional                                 |
+| Estado vacío    | Aún no hay auditorías                        | No audits yet                            |
+| Límite          | Has usado tus 3 auditorías de hoy            | You've used your 3 audits for today      |
+| Compartir       | Compartir                                    | Share                                    |
+| Descargar       | Descargar PDF                                | Download PDF                             |
 
 ---
 
