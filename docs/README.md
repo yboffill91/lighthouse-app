@@ -7,7 +7,7 @@
 - [`product/product-brief.md`](./product/product-brief.md) — visión, usuarios, propuesta de valor, alcance, métricas y riesgos.
 - [`product/mvp-spec.md`](./product/mvp-spec.md) — user stories, requisitos funcionales y no funcionales en checklist.
 - [`product/milestones.md`](./product/milestones.md) — milestones M0–M8 con checklist de avance.
-- `product/recommendations-catalog.md` — _(pendiente)_ catálogo curado de recomendaciones es/en.
+- [`product/recommendations-catalog.md`](./product/recommendations-catalog.md) — catálogo curado de recomendaciones es/en y modelo de priorización.
 
 ## Diseño
 

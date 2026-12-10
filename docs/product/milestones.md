@@ -43,7 +43,7 @@
 - [~] `M0-02` Flujos y wireframes creados y en revisión.
 - [~] `M0-03` MVP spec de producto creada y en revisión.
 - [~] `M0-04` Design system y reglas de UI creados y en revisión.
-- [ ] `M0-05` Catálogo de ~30 recomendaciones es/en.
+- [~] `M0-05` Catálogo inicial de 30 recomendaciones es/en creado y en revisión.
 - [~] `M0-06` Arquitectura y modelo de datos documentados.
 - [~] `M0-07` Contratos de API documentados.
 - [~] `M0-08` Reglas globales de desarrollo documentadas.

@@ -301,6 +301,10 @@ en el script. Nunca se desactiva el check para “avanzar”.
 
 - Prohibido hardcodear strings visibles.
 - Claves por feature: `audit.*`, `report.*`, `history.*`, `common.*`.
+- El catálogo de recomendaciones usa `LocalizedText`
+  (`Readonly<Record<Locale, string>>`); añadir un locale obliga a completar todos
+  los textos.
+- Severidad es enum; impacto y esfuerzo son enteros de 1 a 10.
 - Todo texto nuevo entra en `es` y `en` en el mismo cambio.
 - Fechas y números con `Intl`.
 

@@ -426,8 +426,11 @@ ownership, headers ni dependencias (`pnpm audit --prod`).
 3. Todo texto nuevo entra en `es` y `en` en el mismo PR.
 4. Fechas/números con `Intl`.
 5. El catálogo de recomendaciones se traduce en origen, no en runtime.
-6. No concatenar frases; usar interpolación de `next-intl`.
-7. El locale se conserva en navegación y reportes compartidos.
+6. El catálogo usa `LocalizedText = Readonly<Record<Locale, string>>`; los IDs,
+   categoría, severidad, impacto y esfuerzo no se traducen.
+7. Severidad es un enum; impacto y esfuerzo son enteros de 1 a 10.
+8. No concatenar frases; usar interpolación de `next-intl`.
+9. El locale se conserva en navegación y reportes compartidos.
 
 ---
 

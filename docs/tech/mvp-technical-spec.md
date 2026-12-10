@@ -78,13 +78,19 @@ src/
 │  │  ├─ components/                  UI que solo usa audit
 │  │  ├─ models/
 │  │  │  ├─ audit.model.ts             Interfaces de dominio
-│  │  │  └─ audit.dto.ts               DTOs (interfaces)
+│  │  │  ├─ audit.dto.ts               DTOs (interfaces)
+│  │  │  ├─ category.model.ts          Categorías localizadas
+│  │  │  └─ recommendation.model.ts    Recomendación y severidad
 │  │  ├─ infrastructure/
+│  │  │  ├─ catalog/
+│  │  │  │  ├─ category.catalog.ts
+│  │  │  │  └─ recommendation.catalog.ts
 │  │  │  ├─ repositories/
 │  │  │  │  ├─ audit.repository.ts     Extiende Repository
 │  │  │  │  └─ page-speed.repository.ts
 │  │  │  └─ services/
-│  │  │     └─ audit.service.ts        Scores, priorización, catálogo
+│  │  │     ├─ audit.service.ts        Scores y priorización
+│  │  │     └─ recommendation.service.ts
 │  │  └─ hooks/
 │  │     └─ use-audit.ts               TanStack Query (CSR)
 │  ├─ report/
@@ -637,7 +643,15 @@ El límite no se supera por condición de carrera.
 - Mensajes en `src/i18n/messages/{es,en}.json`.
 - Claves agrupadas por feature: `audit.*`, `report.*`, `history.*`, `common.*`.
 - Prohibido hardcodear strings visibles.
-- El catálogo de recomendaciones incluye `es`/`en` en el modelo.
+- El catálogo de recomendaciones usa `LocalizedText =
+Readonly<Record<Locale, string>>`; al añadir un locale, TypeScript obliga a
+  completar todos los textos.
+- Las categorías viven en un diccionario independiente y la recomendación solo
+  guarda `categoryId`.
+- La severidad es un enum (`critical`, `high`, `medium`, `low`); impacto y
+  esfuerzo son enteros de 1 a 10.
+- Cada recomendación incluye `title`, `description`, `fix` y
+  `lighthouseAuditIds`.
 - Fechas y números con `Intl`.
 
 ---
