@@ -24,7 +24,7 @@
 | ID  | Milestone               | Estado | Criterio de salida                                                  |
 | --- | ----------------------- | ------ | ------------------------------------------------------------------- |
 | M0  | Producto y diseño       | `[~]`  | Brief, UX, spec, design system, catálogo y specs técnicas aprobadas |
-| M1  | Fundaciones             | `[ ]`  | Scaffold, tooling, CI, env, i18n y UI base                          |
+| M1  | Fundaciones             | `[~]`  | Scaffold, tooling, CI, env, i18n y UI base                          |
 | M2  | Dominio de auditoría    | `[ ]`  | Cliente, schemas, mapper, recomendaciones y tests                   |
 | M3  | Persistencia y API      | `[ ]`  | DB, sesión anónima, endpoints, rate limit y retención               |
 | M4  | Flujo de auditoría      | `[ ]`  | Landing, formulario, progreso y reporte privado                     |
@@ -56,25 +56,25 @@
 
 **Objetivo:** dejar un proyecto vacío, reproducible y con estándares desde el primer commit.
 
-- [ ] `M1-01` Scaffold Next.js 15/16 + TypeScript strict + Tailwind 4 + App Router.
-- [ ] `M1-02` Estructura `app/` + `features/<feature>/` (components, models, infrastructure, hooks) + `shared/` (ui, components, lib, infra).
-- [ ] `M1-03` ESLint + Prettier + scripts de lint/format/typecheck.
-- [ ] `M1-04` CI en GitHub Actions (lint, typecheck, test, build).
-- [ ] `M1-05` `env` validado con Zod y `.env.example`.
+- [x] `M1-01` Scaffold Next.js 15/16 + TypeScript strict + Tailwind 4 + App Router.
+- [~] `M1-02` Estructura `app/` + `features/<feature>/` (components, models, infrastructure, hooks) + `shared/` (ui, components, lib, infra). Estructura base creada; faltan carpetas de features futuras.
+- [x] `M1-03` ESLint + Prettier + scripts de lint/format/typecheck.
+- [x] `M1-04` CI en GitHub Actions (lint, typecheck, test, build).
+- [x] `M1-05` `env` validado con Zod y `.env.example`.
 - [ ] `M1-06` i18n con `next-intl`, rutas `/[locale]` y mensajes base.
-- [ ] `M1-07` Design tokens, fuentes y `globals.css` con el sistema de 3 colores.
-- [ ] `M1-08` shadcn/ui configurado con `aliases.ui = "@/shared/ui"`.
-- [ ] `M1-09` `shared/ui` base (Button, Input, Card, Badge, Tabs, Dialog, Skeleton, etc.) sin barriles.
+- [x] `M1-07` Design tokens, fuentes y `globals.css` con el sistema de 3 colores.
+- [x] `M1-08` shadcn/ui configurado con `aliases.ui = "@/shared/ui"`.
+- [x] `M1-09` `shared/ui` base (Button, Input, Card, Badge, Tabs, Dialog, Skeleton, etc.) sin barriles.
 - [ ] `M1-10` `shared/components` base (Header, Footer, Shell) y selector de idioma.
-- [ ] `M1-11` `Repository` base stateless + cliente `fetch` + helper de errores.
+- [x] `M1-11` `Repository` base stateless + cliente `fetch` + helper de errores.
 - [ ] `M1-12` Estrategia de renderizado por página y ejemplo con `<Suspense>` + skeleton.
-- [ ] `M1-13` Test runner configurado (Vitest + Testing Library).
-- [ ] `M1-14` `DESIGN.md` en la raíz.
-- [ ] `M1-15` Skills del proyecto en `.opencode/skills/`.
-- [ ] `M1-16` `AGENTS.md` en la raíz con instrucciones persistentes.
-- [ ] `M1-17` Guard de CI contra `#hex`, `rgb()`, `hsl()`, `oklch()`, valores arbitrarios y barriles.
-- [ ] `M1-18` `scripts/security-check.mjs` + `pnpm security:check` (fetch, IP, secretos, HTML, localStorage).
-- [ ] `M1-19` `security:check` integrado en CI.
+- [x] `M1-13` Test runner configurado (Vitest + Testing Library).
+- [x] `M1-14` `DESIGN.md` en la raíz.
+- [x] `M1-15` Skills del proyecto en `.opencode/skills/`.
+- [x] `M1-16` `AGENTS.md` en la raíz con instrucciones persistentes.
+- [x] `M1-17` Guard de CI contra `#hex`, `rgb()`, `hsl()`, `oklch()`, valores arbitrarios y barriles.
+- [x] `M1-18` `scripts/security-check.mjs` + `pnpm security:check` (fetch, IP, secretos, HTML, localStorage).
+- [x] `M1-19` `security:check` integrado en CI.
 
 **Criterio de salida:** `security:check`, `lint`, `typecheck`, `test` y `build` verdes; app base navegable con tokens, shadcn, repositorio base stateless y estrategia de renderizado declarada.
 

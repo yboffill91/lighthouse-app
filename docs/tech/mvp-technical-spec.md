@@ -727,6 +727,23 @@ Cobertura mínima del validador:
 - `DELETE` de reportes e historial con verificación de ownership.
 - `pnpm security:check` obligatorio en local y CI.
 
+### 12.3 Variables de entorno
+
+La validación vive en `src/shared/lib/env` y se divide en dos módulos para que
+los secretos nunca entren al bundle de cliente.
+
+| Módulo   | Archivo     | Variables                                                                                                     |
+| -------- | ----------- | ------------------------------------------------------------------------------------------------------------- |
+| Cliente  | `client.ts` | `NEXT_PUBLIC_SITE_URL`                                                                                        |
+| Servidor | `server.ts` | `DATABASE_URL`, `PAGE_SPEED_API_KEY`, `SESSION_SECRET`, `IP_HASH_SECRET`, `TRUSTED_PROXY_HOPS`, `CRON_SECRET` |
+
+- `clientEnv` se calcula al importar y hace fallback a `http://localhost:3000`.
+- `parseServerEnv`/`getServerEnv` validan en runtime; no se importan desde
+  componentes de cliente.
+- `SESSION_SECRET` e `IP_HASH_SECRET` exigen 32 caracteres o más.
+- `TRUSTED_PROXY_HOPS` es entero entre 0 y 10.
+- `.env.example` es la plantilla pública; los secretos reales nunca se commitean.
+
 ---
 
 ## 13. Performance y renderizado
